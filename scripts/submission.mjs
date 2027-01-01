@@ -7,7 +7,7 @@ import path from 'node:path';
 import { engineProblem } from './lib/engine.mjs';
 import { readForm } from './lib/form.mjs';
 import { answer, call, here, propose, pullFrom, putFile, quoted } from './lib/github.mjs';
-import { fileOf, NAME, newListing, parseListing, problemsOf, ROOT } from './lib/listing.mjs';
+import { fileOf, NAME, newListing, parseListing, partsOf, problemsOf, ROOT, takenBy } from './lib/listing.mjs';
 import { hostsOf, logoProblem, readPackage } from './lib/package.mjs';
 import { isPackage, NotPublic, open, ownerOf, packageOf } from './lib/registry.mjs';
 
@@ -51,6 +51,8 @@ const read = async () => {
   const at = fileOf(publisher, name), wrong = problemsOf(at, JSON.parse(JSON.stringify(listing)));
   if (wrong.length) throw new Fixable(wrong.join('\n- '));
   if (fs.existsSync(path.join(ROOT, at))) throw new Fixable(`\`${publisher}/${name}\` is listed already. New versions are found by themselves, so there is nothing to send.`);
+  const other = takenBy(at);
+  if (other) throw new Fixable(`The name \`${name}\` is taken by \`${partsOf(other).publisher}/${name}\`. Give yours another \`name\` in \`module.yaml\`, publish a new version, then edit this issue to start the check again.`);
   const problem = engineProblem(publisher, [{ name, package: address, versions: listing.versions }]);
   if (problem) throw new Fixable("Crewlet can't use this package yet. Fix what it says below and publish a new version, then edit this issue to start the check again.", problem);
   const tools = [said, ...Object.values(products)].flatMap((part) => Object.entries(part.tools ?? {}).map(([tool, it]) => `  ${tool}: ${line(it?.about, 160)}`));

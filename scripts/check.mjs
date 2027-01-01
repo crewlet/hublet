@@ -1,6 +1,6 @@
 // Checks the files under integrations/. With `--since <commit>`, only what changed since then, so one new version costs one download.
 import { spawnSync } from 'node:child_process';
-import { files, parseListing, problemsOf, readListing } from './lib/listing.mjs';
+import { files, parseListing, partsOf, problemsOf, readListing, takenBy } from './lib/listing.mjs';
 import { engineProblem } from './lib/engine.mjs';
 import { logoProblem, readPackage } from './lib/package.mjs';
 import { open } from './lib/registry.mjs';
@@ -20,7 +20,8 @@ let versions = 0;
 for (const file of files()) {
   let listing;
   try { listing = readListing(file); } catch (error) { fail(file, error.message); continue; }
-  const problems = problemsOf(file, listing);
+  const problems = problemsOf(file, listing), other = problems.length ? undefined : takenBy(file);
+  if (other) problems.push(`${other} has the same name. Crewlet tells packages apart by their name alone, so each name can be listed once.`);
   for (const problem of problems) fail(file, problem);
   if (problems.length) continue;
   const was = before(file), moved = was && was.package !== listing.package, fresh = {};
@@ -41,8 +42,8 @@ for (const file of files()) {
       versions++;
     } catch (error) { good = false; fail(file, error.message); }
   }
-  const [, publisher, last] = file.split('/');
-  if (good) toRead.set(publisher, [...(toRead.get(publisher) ?? []), { name: last.replace(/\.yaml$/, ''), package: listing.package, versions: fresh }]);
+  const { publisher, name } = partsOf(file);
+  if (good) toRead.set(publisher, [...(toRead.get(publisher) ?? []), { name, package: listing.package, versions: fresh }]);
 }
 
 for (const [publisher, listings] of toRead) {

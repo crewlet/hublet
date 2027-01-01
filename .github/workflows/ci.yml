@@ -55,11 +55,13 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
-      # On main there is nothing to compare with, so a run there reads every version again.
+      # Every version again on main, where there is nothing to compare with, and where the scripts that read them change.
       - name: read what is listed, as an engine does
         run: |
-          if [ "$GITHUB_REF" = refs/heads/main ]; then npm run check
-          else npm run check -- --since "$(git merge-base origin/main HEAD)"; fi
+          if [ "$GITHUB_REF" = refs/heads/main ]; then npm run check; exit; fi
+          base=$(git merge-base origin/main HEAD)
+          npm run check -- --since "$base"
+          git diff --quiet "$base" HEAD -- scripts package-lock.json || npm run check
 
   site:
     runs-on: ubuntu-24.04

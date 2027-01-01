@@ -98,6 +98,7 @@ The answer in the issue says what's wrong. Fix it, then edit the issue, and the 
 | There is no public package | Look at the **Actions** tab to see if [step 2](#2-publish-it) worked, and check the folder in the form. If the package is private, open it on GitHub and choose **Package settings > Change visibility > Public** |
 | There is no finished version | Use three numbers for the version, such as `1.0.0` |
 | The name isn't allowed | Use small letters, digits and single underscores for `name` in `module.yaml`, and 40 characters at most |
+| The name is taken | Choose another `name` in `module.yaml`. Each name can be listed only once |
 | The logo isn't allowed | Remove scripts from `logo.svg`, and anything it loads from elsewhere |
 | Crewlet can't use the package yet | Fix what the answer lists |
 
