@@ -1,0 +1,17 @@
+/* What stands inside the label's answers. */
+.dc-more { margin-top: var(--s2); font-size: 13px; line-height: 20px; color: var(--c-dim); }
+.dc-none { color: var(--c-dim); }
+.dc-wakes, .dc-perms, .dc-hosts { margin: 0; padding: 0; list-style: none; }
+.dc-wakes { display: grid; gap: 6px; }
+.dc-wakes > li { display: flex; align-items: flex-start; gap: 10px; }
+.dc-wakes > li > svg { flex: none; margin-top: 4px; color: var(--c-dim); }
+.dc-wakes > li.dc-more { margin-top: 2px; padding-left: 24px; }
+.dc-levels { display: grid; gap: var(--s3); margin: 0; max-width: var(--measure); }
+.dc-levels dt { font-weight: 500; color: var(--c-ink); }
+.dc-levels dd { margin: 2px 0 0; font-size: 14px; line-height: 21px; color: var(--c-quiet); text-wrap: pretty; }
+.dc-perms { display: flex; flex-wrap: wrap; gap: 6px var(--s2); }
+.dc-perms > li { display: flex; }
+.dc-hosts { display: flex; flex-wrap: wrap; gap: 6px var(--s4); }
+.dc-hosts > li { color: var(--c-ink); overflow-wrap: anywhere; }
+.dc-first { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
+.dc-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }

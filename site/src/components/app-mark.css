@@ -1,0 +1,5 @@
+/* The well a logo stands in: the same ground and hairline at every size, so 21 different logos read as one family. */
+.am { display: inline-grid; place-items: center; flex: none; box-sizing: border-box; border: 1px solid var(--c-box-line); background: var(--c-box); }
+.am[data-size='40'] { width: 40px; height: 40px; border-radius: 10px; }
+.am[data-size='56'] { width: 56px; height: 56px; border-radius: var(--radius-tile); }
+.am-bare { flex: none; }

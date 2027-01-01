@@ -1,0 +1,32 @@
+/* Home: the hero over the full width, then eight integrations on the column. */
+.hero { position: relative; display: grid; justify-items: center; margin-top: -40px; padding: 56px var(--gutter) 48px; overflow-x: clip; border-bottom: 1px solid; border-image: linear-gradient(90deg, var(--c-line-bar) 12%, transparent 36% 64%, var(--c-line-bar) 88%) 1; isolation: isolate; }
+/* A dotted ground, gone before it reaches the words. */
+.hero::before, .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero::before { background: radial-gradient(circle at 1px 1px, var(--c-ink-12) 1px, transparent 0) center / 28px 28px; mask-image: radial-gradient(ellipse 34% 90% at 50% 45%, transparent 55%, black 130%); }
+/* The mark's own light lies across the hero's end, whose line fades into it. It is whole: it goes out on every side by itself, below just before the cards. */
+.hero::after { --light: var(--c-violet-25), var(--c-violet-15) 30%, var(--c-violet-06) 60%, transparent; --up: 112px; --down: 76px; inset: auto 0 calc(-1 * var(--down)); height: calc(var(--up) + var(--down)); background: radial-gradient(ellipse 40% 100% at 50% 100%, var(--light)) top / 100% var(--up) no-repeat, radial-gradient(ellipse 40% 100% at 50% 0, var(--light)) bottom / 100% var(--down) no-repeat; }
+.hero-say { display: grid; justify-items: center; gap: var(--s3); max-width: 640px; text-align: center; }
+.hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s3); }
+
+/* Two columns of logos at each side, the outer one half a step lower and further back. */
+.hero-side { position: absolute; top: 50%; display: grid; grid-template-rows: repeat(6, 28px); grid-template-columns: 40px 40px; column-gap: var(--s6); transform: translateY(-50%); }
+.hero-side[data-side='left'] { right: calc(50% + 400px); direction: rtl; }
+.hero-side[data-side='right'] { left: calc(50% + 400px); }
+.hero-side > .am:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+.hero-side > .am:nth-child(2) { grid-area: 3 / 1 / 5 / 2; }
+.hero-side > .am:nth-child(3) { grid-area: 5 / 1 / 7 / 2; }
+.hero-side > .am:nth-child(4) { grid-area: 2 / 2 / 4 / 3; opacity: 0.6; }
+.hero-side > .am:nth-child(5) { grid-area: 4 / 2 / 6 / 3; opacity: 0.6; }
+
+/* Over the hero's light. */
+.hl { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding-top: var(--s6); scroll-margin-top: var(--above); }
+.hl-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+/* Eight, so the rows are always full. */
+.hl .ig-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Hidden, not gone: a logo's gradient is shared by its id, and one that is not drawn takes it away from the tiles below. */
+@media (max-width: 1140px) { .hero-side { visibility: hidden; } .hl .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .hero { margin-top: calc(-1 * var(--s6)); padding-block: var(--s7); }
+}
+@media (max-width: 640px) { .hl .ig-grid { grid-template-columns: minmax(0, 1fr); } }

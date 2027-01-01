@@ -1,0 +1,11 @@
+/* A card of questions and answers, a thin line between two of them. */
+.lb { box-sizing: border-box; margin: 0; padding: 6px 20px; border-radius: 22px; background: var(--c-tile); font-size: 14px; line-height: 21px; }
+.lb-row { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: var(--s3); padding-block: 15px; border-bottom: 1px solid var(--c-line-soft); }
+.lb-row:last-child { border-bottom: 0; }
+.lb-row > dt { color: var(--c-dim); }
+.lb-row > dd { margin: 0; min-width: 0; color: var(--c-ink-2); }
+@media (max-width: 760px) {
+  .lb { padding: 4px var(--s4); border-radius: 18px; }
+  .lb-row { grid-template-columns: minmax(0, 1fr); row-gap: 3px; padding-block: var(--s3); }
+  .lb-row > dt { font-size: 13px; line-height: 20px; }
+}

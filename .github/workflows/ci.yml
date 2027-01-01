@@ -1,0 +1,84 @@
+name: ci
+
+# Checks the listings a change touches, the scripts, and that the website still builds.
+on:
+  pull_request:
+  # A pull request that a workflow opens starts no other workflow, so those that open one ask for this by name.
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sign-off:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: every commit carries a Signed-off-by line
+        run: |
+          missing=0
+          for commit in $(git rev-list --no-merges origin/main..HEAD); do
+            signed=$(git show -s --format='%(trailers:key=Signed-off-by,only,unfold)' "$commit")
+            if ! grep -qE '^Signed-off-by: .+ <[^ @]+@[^ @]+>$' <<<"$signed"; then
+              git show -s --format='::error::%h "%s" has no Signed-off-by line. Repair it with git rebase --signoff.' "$commit"
+              missing=1
+            fi
+          done
+          exit $missing
+
+  listings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      # On main there is nothing to compare with, so a run there reads every version again.
+      - name: read what is listed, as an engine does
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then npm run check
+          else npm run check -- --since "$(git merge-base origin/main HEAD)"; fi
+
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/site
+
+  # The one name the rule on main asks for.
+  checked:
+    if: always()
+    needs: [sign-off, listings, site]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: '! grep -E "failure|cancelled|skipped" <<< "$RESULTS"'
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}

@@ -1,0 +1,2 @@
+/* The two ways on, when nothing matches: a pair of equal buttons, 8 apart. */
+.sp-ways { display: flex; gap: var(--s2); }

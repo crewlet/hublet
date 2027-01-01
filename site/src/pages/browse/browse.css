@@ -1,0 +1,33 @@
+/* Every integration: the search and the filters at the left, the list beside them. Under 980 the filters fold behind a button, between the title and the list. */
+.br { display: grid; grid-template: auto 1fr / 240px minmax(0, 1fr); grid-template-areas: 'side head' 'side list'; column-gap: var(--s7); align-items: start; }
+.br-head { grid-area: head; display: flex; align-items: center; gap: 10px; min-height: 32px; margin-bottom: var(--s5); }
+.br-head > .crewlet-btn { margin-left: auto; }
+.br-count { font-size: 14px; line-height: 22px; color: var(--c-dim); translate: 0 2px; }
+.br-list { grid-area: list; min-width: 0; }
+.br-none { display: grid; justify-items: center; gap: var(--s4); padding-block: var(--s8); }
+
+/* It stays in sight, like the pages of a documentation, and what goes on below fades out at its foot. Each row lights up a little wider than its words. */
+.br-side { grid-area: side; position: sticky; top: calc(var(--above) + var(--s5)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); min-width: 0; }
+.br-more { display: none; }
+.br-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); max-height: calc(100vh - var(--above) - 2 * var(--s5) - 58px); margin-inline: calc(-1 * var(--s2)); padding-bottom: var(--s5); overflow-y: auto; scrollbar-width: thin; mask-image: linear-gradient(to bottom, black calc(100% - var(--s5)), transparent); }
+.br-group > legend { margin: 0; padding: 0 var(--s2) 6px; }
+.br-group > legend > .crewlet-label { font-size: 12.5px; line-height: 18px; }
+.br-group .crewlet-checkbox-group__options { gap: 0; }
+.br-group .crewlet-checkbox { align-items: center; gap: 10px; min-height: 32px; padding: 0 var(--s2); border-radius: 9px; transition: background-color var(--motion-duration-fast) var(--motion-easing-out); }
+.br-group .crewlet-checkbox__control { margin: 0; }
+.br-group .crewlet-checkbox:not(.is-disabled):hover { background: var(--c-hover); }
+.br-group .crewlet-checkbox__text { flex: 1; }
+.br-group .crewlet-checkbox__label { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: 13.5px; line-height: 20px; color: var(--c-quiet); }
+.br-group :is(.crewlet-checkbox:not(.is-disabled):hover .crewlet-checkbox__label, :checked + .crewlet-checkbox__text > .crewlet-checkbox__label) { color: var(--c-ink); }
+.br-n { font-size: 12.5px; color: var(--c-dim); }
+
+@media (max-width: 1140px) { .br { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--s6); } }
+@media (max-width: 980px) {
+  .br { grid-template: auto auto 1fr / minmax(0, 1fr); grid-template-areas: 'head' 'side' 'list'; }
+  .br-head { margin-bottom: var(--s4); }
+  .br-side { position: static; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4) var(--s2); margin-bottom: var(--s5); }
+  .br-more { display: inline-flex; }
+  .br-groups { display: none; grid-column: 1 / -1; max-height: none; padding-bottom: 0; mask-image: none; }
+  .br-groups[data-open] { display: grid; }
+  .br-group .crewlet-checkbox-group__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

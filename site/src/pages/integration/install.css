@@ -1,0 +1,19 @@
+/* The install card: the page's one main thing, and its button is the page's one filled one. */
+.ib { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: 20px; border-radius: 22px; background: var(--c-tile); }
+.ib-address { display: flex; align-items: stretch; gap: var(--s2); }
+.ib-address > button { flex: none; }
+.ib-code { flex: 1; min-width: 0; display: flex; align-items: center; box-sizing: border-box; min-height: 36px; padding: 0 var(--s3); border: 1px solid var(--c-line-strong); border-radius: 10px; background: var(--c-panel); color: var(--c-ink); font-family: var(--font-mono); font-size: 13.5px; line-height: 20px; font-variant-ligatures: none; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.ib-ways { display: grid; gap: var(--s2); margin: 0; font-size: 14px; line-height: 22px; }
+.ib-ways > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: var(--s3); align-items: baseline; }
+.ib-ways dt { color: var(--c-dim); }
+.ib-ways dd { margin: 0; min-width: 0; color: var(--c-ink-2); }
+.ib-way { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.ib-way > li:not(:last-child)::after { content: '›'; margin-inline: var(--s2); color: var(--c-dim); }
+@media (max-width: 760px) {
+  .ib { padding: var(--s4); border-radius: 18px; }
+  .ib-address { flex-direction: column; }
+  /* The whole address is read before it is copied, so it breaks after a slash and never hides its version. */
+  .ib-code { padding-block: 7px; white-space: normal; overflow-wrap: anywhere; }
+  .ib-ways > div { grid-template-columns: minmax(0, 1fr); }
+  .ib-ways > div + div { margin-top: var(--s2); }
+}

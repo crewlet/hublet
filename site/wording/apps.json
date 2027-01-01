@@ -1,0 +1,138 @@
+{
+  "admob": {
+    "can": "See what your apps earn, and set up ad units",
+    "use": "All agents share one Google sign-in",
+    "need": "Google Cloud, plus a Google sign-in from an AdMob admin",
+    "shared": true,
+    "mark": "google-admob",
+    "section": "AdMob"
+  },
+  "adsense": {
+    "can": "See what your sites earn, and manage ad units",
+    "use": "All agents share one Google sign-in",
+    "need": "Google Cloud, plus a Google sign-in from an AdSense user",
+    "shared": true,
+    "mark": "google-adsense",
+    "section": "AdSense"
+  },
+  "app-store-connect": {
+    "can": "Read reviews and sales, and prepare listings",
+    "use": "Each agent has its own team key",
+    "need": "An issuer ID, plus one team key per agent",
+    "mark": "app-store-connect"
+  },
+  "apple-ads": {
+    "can": "Run App Store and Maps campaigns within your limits",
+    "use": "All agents share one API user",
+    "need": "The client ID, team ID and key ID of an API user",
+    "shared": true,
+    "mark": "apple-ads"
+  },
+  "aws": {
+    "can": "Read, run and manage what's in your AWS account",
+    "use": "Each agent has its own IAM role",
+    "need": "One script to run in CloudShell",
+    "mark": "aws"
+  },
+  "cloudflare": {
+    "can": "Read your zones, and change rules and settings",
+    "use": "Each agent has its own API token",
+    "need": "An API token that can create other tokens",
+    "mark": "cloudflare"
+  },
+  "confluence": {
+    "can": "Read, write and comment on your pages",
+    "use": "Each agent has its own service account",
+    "need": "An organization API key and an admin's API token",
+    "mark": "atlassian"
+  },
+  "datadog": {
+    "can": "Read your Datadog data and respond to alerts",
+    "use": "Each agent has its own service account",
+    "need": "An API key and an application key",
+    "mark": "datadog"
+  },
+  "digitalocean": {
+    "can": "Read and manage Droplets, databases and clusters",
+    "use": "Each agent has its own access token",
+    "need": "One access token per agent",
+    "mark": "digitalocean"
+  },
+  "expo": {
+    "can": "Build, submit and update your apps",
+    "use": "Each agent has its own robot user",
+    "need": "One robot token per agent",
+    "mark": "expo"
+  },
+  "github": {
+    "can": "Work on issues, and open and review pull requests",
+    "use": "Each agent has its own GitHub App",
+    "need": "An organization owner to approve one GitHub App per agent",
+    "mark": "github"
+  },
+  "gitlab": {
+    "can": "Work on issues, and open and review merge requests",
+    "use": "Each agent has its own service account",
+    "need": "An access token from a group owner",
+    "mark": "gitlab"
+  },
+  "google-ads": {
+    "can": "Read results, and adjust campaigns within your limits",
+    "use": "Each agent has its own service account",
+    "need": "Google Cloud, plus access for each agent in Google Ads",
+    "mark": "google-ads",
+    "section": "Google Ads"
+  },
+  "google-analytics": {
+    "can": "Read reports, and manage key events and audiences",
+    "use": "Each agent has its own service account",
+    "need": "Google Cloud, plus access for each agent in Analytics",
+    "mark": "google-analytics",
+    "section": "Google Analytics"
+  },
+  "google-cloud": {
+    "can": "Read, run and manage what's in your projects",
+    "use": "Each agent has its own service account",
+    "need": "One script to run in Cloud Shell",
+    "mark": "google-cloud"
+  },
+  "google-play": {
+    "can": "Read reviews and Android vitals, and halt rollouts",
+    "use": "Each agent has its own service account",
+    "need": "Google Cloud, plus access for each agent in Play Console",
+    "mark": "google-play",
+    "section": "Google Play"
+  },
+  "jira": {
+    "can": "Create, update and comment on your issues",
+    "use": "Each agent has its own service account",
+    "need": "An organization API key and an admin's API token",
+    "mark": "atlassian"
+  },
+  "meta-ads": {
+    "can": "Run Facebook and Instagram ads within your limits",
+    "use": "All agents share one system user, unless you give them their own",
+    "need": "A Meta app and an access token from a system user",
+    "shared": true,
+    "mark": "meta-ads"
+  },
+  "scaleway": {
+    "can": "Read, run and manage servers, databases and clusters",
+    "use": "Each agent has its own IAM application",
+    "need": "An organization ID and an API key",
+    "mark": "scaleway"
+  },
+  "search-console": {
+    "can": "See how your sites do in search, and submit sitemaps",
+    "use": "Each agent has its own service account",
+    "need": "Google Cloud, plus access for each agent in Search Console",
+    "mark": "google-search-console",
+    "section": "Search Console"
+  },
+  "slack": {
+    "can": "Read and reply in channels, threads and DMs",
+    "use": "Each agent has its own Slack app",
+    "need": "An app configuration token, then one approval per agent",
+    "mark": "slack"
+  }
+}

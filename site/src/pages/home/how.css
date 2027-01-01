@@ -1,0 +1,57 @@
+/* How the parts fit. A small drawing in one colour beside its words, both beginning and ending level. The company stands over the whole width; the Hub beside Crewlet and the apps fills the rest, so no corner is empty. */
+.hw { display: grid; grid-template-columns: 568px minmax(0, 1fr); column-gap: var(--s8); margin-top: var(--gap-section); }
+.hw-map { display: grid; grid-template-columns: 324px 60px 184px; grid-template-rows: auto 36px auto minmax(36px, 1fr) auto; }
+.hw-hub { grid-area: 3 / 1 / 6 / 2; }
+.hw-install { grid-area: 3 / 2; display: grid; align-items: center; }
+.hw-company { grid-area: 1 / 1 / 2 / 4; }
+.hw-settings { grid-area: 2 / 3; display: grid; justify-items: center; }
+.hw-core { grid-area: 3 / 3; }
+.hw-both { grid-area: 4 / 3; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; padding-inline: 26px; }
+.hw-apps { grid-area: 5 / 3; }
+
+/* A dashed edge is a boundary, a plain one is a thing. */
+.hw-box { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 11px; border: 1px dashed var(--c-line-hover); border-radius: 10px; }
+.hw-title { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--c-ink); }
+.hw-group { display: grid; gap: 6px; }
+.hw-name { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 14px; color: var(--c-dim); }
+.hw-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.hw-hub .hw-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Five agents and two integrations, in tiles as wide as the Hub's. */
+.hw-row { display: grid; grid-template-columns: 5fr 2fr; gap: 10px 20px; }
+.hw-row > :first-child > .hw-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hw-tile { display: grid; justify-items: center; align-content: center; gap: 4px; height: 50px; box-sizing: border-box; border: 1px solid var(--c-line); border-radius: 6px; background: var(--c-tile); color: var(--c-quiet); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.hw-tile > svg { height: 16px; }
+.hw-tile > .crewlet-vendor-mark--muted { filter: grayscale(1) brightness(1.5); opacity: 0.85; }
+.hw-tile > .hw-face { height: 18px; margin-block: -1px; color: var(--c-violet); }
+.hw-core { border: 1px solid var(--c-violet-line); background: var(--c-violet-10); }
+.hw-core > .hw-title { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+/* An arrow: a line with a small head at its end, and its word beside it (above it, when it lies flat). */
+.hw-way { position: relative; width: 1px; height: calc(100% - 8px); margin-block: 4px; color: var(--c-edge-lit); }
+.hw-way > i { position: absolute; inset: 0; background: currentColor; }
+.hw-way > i::after { content: ''; position: absolute; left: 50%; bottom: -1px; border: 3px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; transform: translateX(-50%); }
+.hw-way[data-back] > i::after { bottom: auto; top: -1px; border-top: 0; border-bottom: 6px solid currentColor; }
+.hw-way > span { position: absolute; top: 50%; left: 8px; transform: translateY(-50%); color: var(--c-dim); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.hw-both > .hw-way:first-child > span { left: auto; right: 8px; }
+.hw-way[data-flat] { width: calc(100% - 8px); height: 1px; margin: 0 4px; }
+.hw-way[data-flat] > i::after { left: auto; right: -1px; top: 50%; bottom: auto; border: 3px solid transparent; border-left: 6px solid currentColor; border-right: 0; transform: translateY(-50%); }
+.hw-way[data-flat] > span { top: -10px; left: 50%; transform: translate(-50%, -50%); }
+
+.hw-say { display: grid; align-content: space-between; gap: var(--s4); margin-top: -6px; }
+.hw-say > h2 { margin-bottom: var(--s1); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--c-ink); text-wrap: balance; }
+.hw-say > p { font-size: 15px; line-height: 23px; color: var(--c-quiet); text-wrap: pretty; }
+.hw-say code { white-space: nowrap; }
+.hw-acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+
+@media (max-width: 1140px) { .hw { grid-template-columns: minmax(0, 1fr); row-gap: var(--s6); } .hw-say { order: 1; max-width: 640px; } .hw-map { order: 2; } }
+/* On a phone the boxes stand in one line: what is offered, Crewlet between your company and your apps. */
+@media (max-width: 760px) {
+  .hw-map { width: 100%; max-width: 400px; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .hw-map > * { grid-column: 1; }
+  .hw-hub { grid-area: 1 / 1; } .hw-install, .hw-settings, .hw-both { height: 36px; } .hw-install { grid-row: 2; justify-items: center; align-items: stretch; } .hw-company { grid-area: 3 / 1; } .hw-settings { grid-row: 4; } .hw-core { grid-row: 5; } .hw-both { grid-row: 6; } .hw-apps { grid-row: 7; }
+  .hw-install > .hw-way { width: 1px; height: calc(100% - 8px); margin: 4px 0; }
+  .hw-install > .hw-way > i::after { left: 50%; right: auto; top: auto; bottom: -1px; border: 3px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; transform: translateX(-50%); }
+  .hw-install > .hw-way > span { top: 50%; left: 8px; transform: translateY(-50%); }
+  .hw-row { grid-template-columns: minmax(0, 1fr); }
+  .hw-acts > * { flex: 1 1 100%; }
+}

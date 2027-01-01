@@ -1,0 +1,31 @@
+/* Documentation: the tree, the page, the outline. Under 1240 the outline goes, under 1100 the tree is a field above the page, so a table of four columns still fits. */
+.dp { display: grid; grid-template-columns: 264px minmax(0, 1fr) 220px; column-gap: var(--s7); align-items: start; }
+.dp-page { grid-column: 2; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
+/* A page of the reference has no outline, and its tables take that column too. The text begins at the same place either way. */
+.dp-wide { grid-column: 2 / -1; }
+.dp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); min-height: 28px; }
+.dp-tool { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0; font-variant-ligatures: none; overflow-wrap: anywhere; }
+.dp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-top: var(--s6); }
+/* Two equal buttons, as wide as the longer name needs. */
+.dp-steps { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0; max-width: 100%; }
+.dp-step { min-width: 0; }
+.dp-step > .crewlet-btn__label { min-width: 0; }
+
+.dp-outline { grid-column: 3; position: sticky; top: calc(var(--above) + var(--s5)); max-height: calc(100vh - var(--above) - 2 * var(--s5)); overflow-y: auto; scrollbar-width: thin; }
+/* Neutral: the tab above has the page's violet. No line but the one beside where the reader is. */
+.dp-outline .crewlet-outline__title { font-size: 12.5px; line-height: 18px; font-weight: 400; color: var(--c-dim); }
+.dp-outline .crewlet-outline__item { padding-block: 3px; border-inline-start-color: transparent; font-size: 13px; line-height: 20px; color: var(--c-quiet); }
+.dp-outline .crewlet-outline__item--current { border-inline-start-color: var(--c-ink-2); color: var(--c-ink); }
+
+@media (max-width: 1240px) {
+  .dp { grid-template-columns: 232px minmax(0, 1fr); column-gap: var(--s6); }
+  .dp-wide { grid-column: 2; }
+  .dp-outline { display: none; }
+}
+@media (max-width: 1100px) {
+  .dp { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
+  .dp-page { grid-column: 1; }
+}
+@media (max-width: 760px) {
+  .dp-steps { display: grid; width: 100%; }
+}

@@ -1,0 +1,5 @@
+/* Not found: in the middle, as Browse's "No match" is. */
+.lo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-top: var(--s7); text-align: center; }
+.lo-at { margin-top: var(--s2); color: var(--c-quiet); overflow-wrap: anywhere; }
+.lo-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); width: min(100%, 388px); margin-top: var(--s6); text-align: left; }
+.lo-ways { display: flex; gap: var(--s2); margin-top: var(--s5); }

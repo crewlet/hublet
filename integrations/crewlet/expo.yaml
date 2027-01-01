@@ -1,0 +1,31 @@
+package: ghcr.io/crewlet/integrations/expo
+repository: crewlet/integrations
+folder: modules/expo
+ids: { owner: 264695580, repository: 1512984380 }
+versions:
+  0.2.0:
+    published: 2026-12-27
+    digest: sha256:a27a00195ea88d81ee27259c4b1cd41cc5c693dd4bd8af18eb8056460611f6b9
+    changes:
+      - "Crewlet's assistant, Ask Crewlet, can now take you straight to the app's own pages"
+  0.2.1:
+    published: 2026-12-29
+    digest: sha256:cbf7a3399048599d2fa592c4b267470a5ac972ff7dc23349c856b6444c4a9a60
+    changes:
+      - The guide now says that no one has tried it with a real account yet
+      - If an Atlas token is refused, it now says that you need a new one
+  0.2.2:
+    published: 2026-12-29
+    digest: sha256:64b8274e661ffd818e9d0f662a6d8df01fd4361a75b12d2485dc94a27b9a52d8
+    changes:
+      - It now tells you when a list is too long for Atlas
+  0.2.3:
+    published: 2026-12-30
+    digest: sha256:835b727c3bc8ffd4979f28df28bb61d37146e410908694fecaeccf9007297838
+    changes:
+      - You can now find it by searching for React Native or EAS
+  0.2.4:
+    published: 2026-12-30
+    digest: sha256:61f60efdfda3af1e174d262bf97b91697585b24813b09ffeb613a7108e96ecdf
+    changes:
+      - The form now says that you make a robot user for each agent

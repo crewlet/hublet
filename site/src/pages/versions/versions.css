@@ -1,0 +1,25 @@
+.vs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+.vs-ver { display: inline-flex; align-items: center; gap: 10px; }
+.vs-ver > a { color: var(--c-link); font-weight: 500; }
+/* What changed is what one reads here, so it is never cut. */
+.vs-changes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: 0; padding: 0; list-style: none; white-space: normal; text-wrap: pretty; }
+.vs .tf td { vertical-align: top; }
+/* Two things to copy in every row, so their controls are drawn before anything is pointed at. A control is taller than its line: the row keeps its height, and the code face its baseline. */
+.vs .crewlet-copyable { display: inline-flex; margin-block: -2px -6px; vertical-align: top; }
+.vs .crewlet-copyable__button { opacity: 1; }
+.vs .tf-wrap > table { table-layout: fixed; }
+/* Five columns do not fit under 1200: the table scrolls inside its own frame. */
+@media (min-width: 761px) and (max-width: 1200px) {
+  .vs .tf { overflow-x: auto; }
+  .vs .tf > table { min-width: 1240px; }
+  .vs .tf th { position: static; }
+}
+/* On a phone every version is a block, so what changed is read whole: the version and its day on one line, then the rest under their names. */
+@media (max-width: 760px) {
+  .vs .tf-wrap td:first-child { grid-column: 1; }
+  .vs .tf-wrap td:nth-child(2) { grid-column: 2; text-align: right; color: var(--c-quiet); }
+  .vs .tf-wrap td:nth-child(2)::before { display: none; }
+  .vs .tf-wrap td:nth-child(n + 3) { grid-column: 1 / -1; }
+  .vs .crewlet-copyable { display: flex; margin-block: 0; }
+  .vs .crewlet-copyable__value { min-width: 0; overflow-wrap: anywhere; }
+}

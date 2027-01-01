@@ -1,0 +1,103 @@
+/* Every colour, face and size the pages use, named once. The site is dark only. */
+@import '@crewlethq/tokens/css/themes';
+@import '@crewlethq/tokens/css';
+
+/* An emoji fills its whole line height and a letter does not, so in running text it is set a step smaller than the words. */
+@font-face {
+  font-family: 'Emoji in text';
+  src: local('Apple Color Emoji'), local('AppleColorEmoji'), local('Segoe UI Emoji'), local('Noto Color Emoji');
+  size-adjust: 86%;
+  unicode-range: U+200D, U+231A-23FF, U+2600-27BF, U+2B00-2BFF, U+FE0F, U+1F000-1FAFF;
+}
+
+:root {
+  /* How far things give when pressed: about one pixel, so the larger the thing, the closer to 1. */
+  --press: 0.985; --press-wide: 0.997; --press-row: 0.998;
+  /* Grounds, darkest first */
+  --c-frame: #000000; --c-ground: #07080d; --c-panel: #0c0e16; --c-tile: #11141d; --c-box: #151925; --c-hover: #151a28;
+  --c-raised: #171b28; --c-press: #242833;
+  /* The ground's own step under a pointer. */
+  --c-wash-02: #ffffff05; --c-wash-05: #ffffff0d;
+  /* Over a page: behind a dialog. */
+  --c-veil: #030409c7;
+  /* Menus and everything that opens like one: a panel with a touch of the accent. */
+  --c-menu: color-mix(in srgb, var(--c-accent) 4%, var(--c-panel));
+  --c-menu-hover: color-mix(in srgb, var(--c-accent) 13%, var(--c-panel));
+  --c-menu-line: var(--c-line);
+  /* What shadows are made of, by strength. */
+  --c-shade-80: #000000cc; --c-shade-100: #000000;
+  --menu-shadow: 0 12px 32px -8px var(--c-shade-80);
+  /* Lines */
+  --c-line-bar: #191d2b; --c-line-soft: #1c2030; --c-line: #232838; --c-line-strong: #2d3448; --c-line-hover: #3d4666; --c-line-press: #4a5478;
+  --c-box-line: #262c3e; --c-check-line: #3d4661; --c-check-hover: #7c87a8;
+  /* Ink */
+  --c-ink: #e7eaf3; --c-ink-2: #d5d9e6; --c-code: #cbd1e1; --c-quiet: #a9b0c3; --c-dim: #8b93a8; --c-faint: #6b7388; --c-placeholder: #757575; --c-tip-key: #bdbdbd;
+  --c-ink-12: #e7eaf31f; --c-on-accent: #ffffff;
+  /* Accent and links */
+  --c-accent: #725be6; --c-accent-hover: #8572fe; --c-violet: #8572fe; --c-violet-line: #5a47c8;
+  --c-link: #a9b0ff; --c-link-hover: #c9cdff;
+  --c-violet-06: #725be60f; --c-violet-10: #725be61a; --c-violet-15: #725be626; --c-violet-20: #725be633;
+  --c-violet-25: #725be640;
+  /* What a state is drawn in: live, waiting, done, failing. `-ink` is for words on its ground. */
+  --c-live: #61d0ff; --c-live-fill: #61d0ff;
+  --c-wait: #f0b425; --c-wait-mark: #f0b425;
+  --c-ok: #34c98b;
+  --c-bad: #e5737f; --c-bad-ink: #f0a3ab; --c-bad-ink-hover: #ffc2c8; --c-bad-ink-14: #f0a3ab24;
+  /* A line that leads from one thing to another. */
+  --c-edge-lit: #7f8aad;
+  /* The row one is on, in every list of places. */
+  --c-current: color-mix(in srgb, var(--c-violet) 26%, transparent);
+  /* Code */
+  --c-sx-key: #8ab8f5; --c-sx-string: #c9d4ea; --c-sx-number: #f0b872; --c-sx-word: #62cbd6; --c-sx-mark: #6c748d; --c-sx-note: #767e96;
+  /* Faces and type */
+  --font-sans: 'Emoji in text', Geist, Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-tile: 14px;
+  --radius-row: 12px;
+  --radius-control: 10px;
+  --color-edge-hairline: rgba(231, 234, 243, 0.13);
+  color-scheme: dark;
+}
+
+/* The kit's own tokens take the names above. */
+:root {
+  --color-text-primary: var(--c-ink);
+  --color-text-secondary: var(--c-quiet);
+  --color-text-tertiary: var(--c-dim);
+  --color-surface-background: var(--c-ground);
+  --color-surface-frame: var(--c-frame);
+  --color-surface-subtle: var(--c-tile);
+  --color-surface-elevated: var(--c-raised);
+  --color-surface-hover: var(--c-hover);
+  --color-border-default: var(--c-line);
+  --color-border-hover: var(--c-line-hover);
+  --color-brand-accent: var(--c-accent);
+  --color-focus: var(--c-violet);
+  --color-tooltip-meta: var(--c-tip-key);
+  --color-feedback-info: var(--c-live);
+  --color-feedback-warning: var(--c-wait);
+  --color-feedback-success: var(--c-ok);
+  --font-family-sans: var(--font-sans);
+  --font-family-mono: var(--font-mono);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--c-line-strong) transparent; }
+a { color: var(--c-link); }
+a:hover { color: var(--c-link-hover); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:where(input, textarea)::placeholder { color: var(--c-placeholder); }
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--c-violet); outline-offset: 2px; }
+h1, h2, h3, h4, p { margin: 0; }
+.mono { font-family: var(--font-mono); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

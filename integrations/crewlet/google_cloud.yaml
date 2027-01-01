@@ -1,0 +1,38 @@
+package: ghcr.io/crewlet/integrations/google_cloud
+repository: crewlet/integrations
+folder: modules/google_cloud
+ids: { owner: 264695580, repository: 1512984380 }
+versions:
+  0.10.0:
+    published: 2026-12-28
+    digest: sha256:f5cb81cc2f4a5d07993ce087403ab6204cb3fd06e78702f82e4ea94f07b8695e
+    changes:
+      - Admins are now told 90 days before Google Ads API v26 ends
+  0.10.1:
+    published: 2026-12-29
+    digest: sha256:352430349bb6c270b4d23f5c69bb3bff236ec7b62e5bae4500ea7c16941ad1fe
+    changes:
+      - "The setup script now appears once you've entered the project ID"
+      - The summary now says what agents do
+  0.10.2:
+    published: 2026-12-30
+    digest: sha256:81de4aec38c173b5efd7f2f75e23b8891c318696fd5ebb480a68b96de8386392
+    changes:
+      - The form now says what the OAuth client needs before you sign in
+      - The test now says why Google refuses the sign-in
+  0.10.3:
+    published: 2026-12-30
+    digest: sha256:02870da46ce32e62375a83a31131f91f3fde6e0c52b1091e4e92d9b26af34b2d
+    changes:
+      - You can now find it by searching for GCP, GA4, SEO or Play Store
+  0.10.4:
+    published: 2026-12-30
+    digest: sha256:63c207d2b2608ea930cdd8551a096c138ed458165cfea9a0faca1ea6f62747fe
+    changes:
+      - If Google refuses a call, the message now names who made it
+      - The form now shows what a Search Console property looks like
+  0.10.5:
+    published: 2026-12-30
+    digest: sha256:e7c12813acecfb22d5f86e086ff42d9416f9f783506b27b4e323a73ef705befc
+    changes:
+      - If an API is turned off, the button now opens Cloud Shell, where you run the setup script

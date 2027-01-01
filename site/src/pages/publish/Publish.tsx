@@ -1,0 +1,98 @@
+import type { ReactNode } from 'react';
+import { ArrowUpRightGlyph } from '@crewlethq/icons/glyphs';
+import { ButtonLink } from '@crewlethq/ui/Button';
+import { DescriptionList, type DescriptionListEntry } from '@crewlethq/ui/DescriptionList';
+import { InlineCode } from '@crewlethq/ui/InlineCode';
+import { useTitle } from '../../app/title';
+import { Code, Command } from '../../components/Code';
+import { Notice } from '../../components/Notice';
+import { PageHead } from '../../components/PageHead';
+import { LINKS } from '../../data/links';
+import { COMMANDS } from '../../data/publish';
+import module from './samples/module.yaml?raw';
+import { Step, Steps } from './Step';
+import './publish.css';
+
+const Out = ({ to, children }: { to: string; children: ReactNode }) => <a href={to} target="_blank" rel="noreferrer">{children}</a>;
+const Go = ({ to, children }: { to: string; children: string }) => <ButtonLink variant="secondary" size="large" href={to} target="_blank" rel="noreferrer" trailingIcon={<ArrowUpRightGlyph size={14} />}>{children}</ButtonLink>;
+
+/** Names at the left, what each is at the right. */
+const Parts = ({ name, items }: { name: string; items: DescriptionListEntry[] }) => <DescriptionList uniform termWidth="140px" className="pb-parts" aria-label={name} items={items} />;
+
+const file = (name: string, is: string): DescriptionListEntry => [<span className="t-mono">{name}</span>, is];
+const FILES = [
+  file('module.yaml', 'The file above'),
+  file('README.md', "What agents can do, how to set it up, what stays in the app if you disconnect, and what the module can't do"),
+  file('LICENSE', 'Any license you like'),
+  file('logo.svg', 'One logo, up to 256 KiB. It should be easy to recognize at 20 pixels, on light and dark backgrounds'),
+  file('module.wasm', 'The compiled program, if your module has one'),
+  file('products/', 'One file per product, if the app has several'),
+];
+const LANGUAGES: DescriptionListEntry[] = [
+  ['Go', <><Out to={LINKS.sdkGo}>A library</Out> and <Out to={LINKS.sdkGoTest}>a test kit</Out></>],
+  ['TypeScript', <><Out to={LINKS.sdkTypescript}>An example</Out>, built with esbuild and Javy</>],
+  ['Python', <><Out to={LINKS.sdkPython}>An example</Out>, built with py2wasm</>],
+];
+
+/** From an empty folder to a listed package: six steps in the order one takes them, then what a program is for, and all of them listed at the left. */
+export function Publish() {
+  useTitle('Publish', 'Build an integration for Crewlet agents in your own repository, and list it on the Hub.');
+  return (
+    <div className="col">
+      <PageHead title="Publish an integration" lead="Build it in your own repository, then tell us where it is to list it here." actions={<><Go to={LINKS.guide}>Guide</Go><Go to={LINKS.format}>Module format</Go></>} />
+      <div className="pb">
+        <Steps />
+        <div className="pb-main">
+          <Notice>No Crewlet release supports modules yet. For now, you need a build of Crewlet's main branch, and the format may still change.</Notice>
+          <Step id="write" say={<>
+            <p>You write an integration as a module, which is a folder with a <InlineCode>module.yaml</InlineCode> file in it. The file says what the app needs, which events trigger agents, and what agents can do. Here's a complete one.</p>
+            <ul>
+              <li>Every tool here has <InlineCode>as: company</InlineCode>, so it uses the company's account. Without it, a tool signs in as the agent, and agents have no sign-in in this example.</li>
+              <li><InlineCode>writes: false</InlineCode> tells Crewlet that this POST doesn't change anything.</li>
+              <li>Put placeholders like <InlineCode>{'"{args.text}"'}</InlineCode> in quotes.</li>
+            </ul>
+          </>}>
+            <Code whole code={module} language="yaml" filename="module.yaml" />
+          </Step>
+          <Step id="fill" say={<p>These files go into the package. Anything else in the folder is left out.</p>}>
+            <Parts name="Files of a package" items={FILES} />
+          </Step>
+          <Step id="pack" say={<>
+            <p>Packing checks the folder the same way Crewlet does. You get one packed file, or a list of everything to fix, with line numbers.</p>
+            <p>If you don't have <Out to={LINKS.commands}>the command</Out> installed, run this image in the module's folder instead. It's built from the main branch.</p>
+          </>}>
+            <Command line={COMMANDS.pack} />
+            <Command line={COMMANDS.image} />
+          </Step>
+          <Step id="try" say={<>
+            <p>The first command shows what a tool would send, without sending it.</p>
+            <p>Then add the packed file to a Crewlet company you only use for testing, connect a real account and try each tool.</p>
+          </>}>
+            <Command line={COMMANDS.try} />
+            <Command line={COMMANDS.add} />
+          </Step>
+          <Step id="push" say={<>
+            <p>Pushing uploads the package to a container registry, under the version number in your file. Make the package public there, so companies can download it without signing in.</p>
+            <p>You can't change a version once it's published. If you need to fix something, publish a new version.</p>
+          </>}>
+            <Command line={COMMANDS.push} />
+          </Step>
+          <Step id="list" say={<>
+            <p>Send the form with your package's address. Send it once for each integration, and read <Out to={LINKS.rules}>the rules</Out> first.</p>
+            <p>An automatic check reads the package the way Crewlet does and answers on GitHub within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it.</p>
+            <p>After that, new versions are found by themselves within an hour. It's still yours to maintain.</p>
+          </>}>
+            <div><Go to={LINKS.form}>Open the form</Go></div>
+          </Step>
+          <Step id="program" say={<>
+            <p>You only need a program for things the file can't describe, like a tool that makes several requests. It's a WebAssembly file, so you can use any language that compiles to it. <Out to={LINKS.protocol}>The protocol</Out> explains how Crewlet and your program talk to each other.</p>
+            <p><Out to={LINKS.sdk}>The SDK</Out> uses the <Out to={LINKS.sdkLicence}>Apache License 2.0</Out>.</p>
+          </>}>
+            <Command line={COMMANDS.sdk} />
+            <Parts name="Languages" items={LANGUAGES} />
+          </Step>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,16 @@
+.dt { position: sticky; top: calc(var(--above) + var(--s5)); display: flex; flex-direction: column; gap: var(--s4); max-height: calc(100vh - var(--above) - 2 * var(--s5)); min-width: 0; }
+/* What goes on below fades out at the foot, so no entry is cut through its middle. The foot is empty once the end is in sight. */
+.dt-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); min-height: 0; padding-bottom: var(--s5); overflow-y: auto; scrollbar-width: thin; mask-image: linear-gradient(to bottom, black calc(100% - var(--s5)), transparent); }
+.dt-list h3 { padding: 0 11px var(--s2); }
+.dt-list ul { margin: 0; padding: 0; list-style: none; }
+.dt-link { display: block; padding: 6px 10px 6px 11px; border-radius: 9px; color: var(--c-quiet); font-size: 13.5px; line-height: 20px; overflow-wrap: anywhere; transition: color var(--motion-duration-fast) var(--motion-easing-out), background-color var(--motion-duration-fast) var(--motion-easing-out); }
+.dt-link:hover { color: var(--c-ink); background: var(--c-hover); }
+.dt-link[aria-current] { color: var(--c-ink); background: var(--c-current); font-weight: 500; }
+.dt-tool { padding-block: 4px; padding-left: 22px; font-size: 13px; }
+.dt-tool:not(:hover, [aria-current]) { color: var(--c-quiet); }
+.dt-none { padding-inline: 11px; }
+.dt-select { display: none; }
+@media (max-width: 1100px) {
+  .dt { display: none; }
+  .dt-select { display: block; min-width: 0; }
+}

@@ -1,0 +1,29 @@
+version: 2
+
+# A version is a week old before it is proposed, so a bad release is usually found first.
+updates:
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/site]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: build(deps)
+  - package-ecosystem: npm
+    directories: [/, /site]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      packages:
+        patterns: ["*"]
+        exclude-patterns: ["@crewlethq/*"]
+      kit:
+        patterns: ["@crewlethq/*"]
+    commit-message:
+      prefix: build(deps)

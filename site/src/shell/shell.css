@@ -1,0 +1,38 @@
+/* The site's frame. The foot follows the page at once, so a tall window leaves its rest under the site and not inside it. --hold is what a page needs to stay where it is scrolled to. */
+.site { display: flex; flex-direction: column; min-height: calc(100vh + var(--hold, 0px)); }
+.page { padding-block: 40px var(--gap-section); }
+/* The page takes the focus only to hand it on, so it draws no ring round everything. */
+.site > .page:is(:focus, :focus-visible) { outline: none; }
+@media (max-width: 760px) { .page { padding-top: var(--s6); } }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--s4); top: var(--s2); z-index: 60; padding: var(--s2) var(--s3); border-radius: 8px; background: var(--c-raised); color: var(--c-ink); }
+
+.tb { position: sticky; top: 0; z-index: 40; height: var(--bar-h); border-bottom: 1px solid var(--c-line-bar); background: var(--c-ground); }
+.tb-in { display: flex; align-items: center; gap: var(--s6); height: 100%; }
+.tb-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--c-ink); font-size: 16px; line-height: 24px; font-weight: 600; }
+.tb-brand:hover { color: var(--c-ink); }
+.tb-nav { display: flex; align-items: center; gap: var(--s1); }
+.tb-link { display: inline-flex; align-items: center; gap: var(--s1); height: 32px; padding: 0 var(--s3); border-radius: 9px; color: var(--c-quiet); font-size: 14px; line-height: 20px; font-weight: 500; transition: color var(--motion-duration-fast) var(--motion-easing-out), background-color var(--motion-duration-fast) var(--motion-easing-out); }
+.tb-link:hover { color: var(--c-ink); background: var(--c-hover); }
+.tb-link[aria-current='page'] { color: var(--c-ink); background: var(--c-press); }
+.tb-out > svg { color: var(--c-dim); }
+.tb-end { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
+.tb-search { width: 260px; }
+.tb-search-small { display: none; }
+/* The kit folds the search field to its icon below 1024. */
+@media (max-width: 1023px) { .tb-search { display: none; } .tb-search-small { display: inline-flex; } }
+@media (max-width: 900px) {
+  .tb-in { gap: var(--s3); }
+  .tb-out { display: none; }
+  .tb-link { padding: 0 var(--s2); }
+}
+@media (max-width: 379px) { .tb-in { gap: var(--s1); } .tb-link { padding: 0 6px; } .tb-end { gap: 0; } }
+/* The mark stands alone on the narrowest phones; the link keeps its full name. */
+@media (max-width: 343px) { .tb-brand > span { display: none; } }
+
+.ft { border-top: 1px solid var(--c-line-bar); }
+.ft-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s6); padding-block: var(--s5); font-size: 13px; line-height: 20px; }
+.ft-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.ft-nav a { color: var(--c-quiet); }
+.ft-nav a:hover { color: var(--c-ink); }
+.ft-own { color: var(--c-dim); }

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/crewlet/hublet/security/advisories/new
+    about: Never in a public issue. This form is private.
+  - name: Something in an integration doesn't work
+    url: https://hub.crewlet.com/browse
+    about: Open the integration's page on the Hub and choose "Report a problem". Its author looks after it.
+  - name: Something in Crewlet doesn't work
+    url: https://github.com/crewlet/crewlet/issues
+    about: The engine and its dashboard have their own repository.

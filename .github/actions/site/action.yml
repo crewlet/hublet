@@ -1,0 +1,26 @@
+name: build the website
+description: Installs what the website needs, reads the listed packages, and builds and checks every page into site/dist.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: package.json
+        cache: npm
+        cache-dependency-path: |
+          package-lock.json
+          site/package-lock.json
+    # What was read from a package, by its digest. A digest never changes what it names.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .cache/packages
+        key: packages-${{ hashFiles('integrations/**') }}
+        restore-keys: packages-
+    - run: npm ci --ignore-scripts
+      shell: bash
+    - run: npm ci --ignore-scripts
+      shell: bash
+      working-directory: site
+    - run: npm run build
+      shell: bash
+      working-directory: site

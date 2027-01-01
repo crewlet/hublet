@@ -1,0 +1,22 @@
+package: ghcr.io/crewlet/integrations/cloudflare
+repository: crewlet/integrations
+folder: modules/cloudflare
+ids: { owner: 264695580, repository: 1512984380 }
+versions:
+  0.1.0:
+    published: 2026-12-27
+    digest: sha256:f91847372a478cc4a2980bcb6f4d32ad25295768cf9656ed937a5f6ff212d931
+    changes:
+      - The guide now says that no one has tried it with a real account yet
+      - "Crewlet's assistant, Ask Crewlet, can now take you straight to Cloudflare's pages"
+      - Each agent gets its own API token
+  0.1.1:
+    published: 2026-12-29
+    digest: sha256:ac99d32a3f0c4dfcfdb94700f40740ffd966609cababbcd54729b7384aea562b
+    changes:
+      - It now tells you when a list is too long for Atlas
+  0.1.2:
+    published: 2026-12-29
+    digest: sha256:e613522b7961fb7ff29f501fc65edd6b661d46f7184f95cf8e9cfbd5071ee910
+    changes:
+      - "The test now says what the token can't read and which permission it's missing"

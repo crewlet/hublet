@@ -1,0 +1,39 @@
+/* How things move and answer a press, set once. The durations and curves are the kit's tokens. */
+:root {
+  --motion-easing-default: var(--motion-easing-out);
+}
+
+/* Figures keep their places wherever they line up or change. */
+.u-num, .crewlet-tabs { font-variant-numeric: tabular-nums; }
+
+/* Keyframes hold only the start, and the finished look is the element's own. */
+@keyframes u-fade { from { opacity: 0; } }
+@keyframes u-grow { from { transform: scale(0.95); } }
+@keyframes u-sink { from { transform: scale(0.97); } }
+/* A success says it with one pulse. */
+@keyframes u-confirm { 50% { transform: scale(1.08); } }
+
+/* A link in words is too small to give under a press, so its ink does. */
+:where(a[href]:not(.u-press, .u-press-row, .u-press-card, .rt-cover)):active { opacity: 0.7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, .u-press, .u-press-card, .u-press-row) { transition: transform var(--motion-duration-fast) var(--motion-easing-out); }
+  :where(button, .u-press):where(:not(:disabled, [aria-disabled='true'], .u-press-card, .u-press-row):active) { transform: scale(var(--press)); }
+  :where(.u-press-card):where(:active) { transform: scale(var(--press-wide)); }
+  :where(.u-press-row):where(:not(:disabled, [aria-disabled='true']):active) { transform: scale(var(--press-row)); }
+  /* A press on something inside is not a press on the card. */
+  :where(.u-press-card, .u-press-row):where(:has(:is(button, a[href]:not(.rt-cover), .u-press, .u-press-row):active)) { transform: none; }
+  .u-confirm { animation: u-confirm var(--motion-duration-slow) var(--motion-easing-in-out); }
+
+  /* The growth starts one frame late: the kit measures the panel in its first frame, and a scaled one would be placed off its button. */
+  .crewlet-menu.crewlet-menu:not(.crewlet-menu--instant), .crewlet-select__list.crewlet-select__list {
+    animation: u-fade var(--motion-duration-moderate) var(--motion-easing-out), u-grow var(--motion-duration-moderate) var(--motion-easing-emphasized) 17ms;
+  }
+  .crewlet-modal.crewlet-modal--dialog { animation: u-fade var(--motion-duration-moderate) var(--motion-easing-out), u-sink var(--motion-duration-moderate) var(--motion-easing-emphasized); }
+  .crewlet-modal-overlay.crewlet-modal-overlay--dialog { animation: u-fade var(--motion-duration-moderate) var(--motion-easing-out); }
+}
+
+/* With less motion only colour and opacity change over time. What turns or travels is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-property: color, background-color, border-color, box-shadow, opacity, outline-color, text-decoration-color, fill, stroke !important; }
+}

@@ -1,0 +1,53 @@
+/* The two frames: code and tables. Both keep what is wide inside themselves. What a block of code looks like is in theme/kit.css. */
+
+.cf { min-width: 0; max-width: 100%; }
+/* The head stands on the block's own ground, a thin line under it, and says the language without capitals. */
+.cf .crewlet-codeblock__header { box-sizing: border-box; min-height: 40px; padding-block: 5px; padding-left: var(--s4); border-bottom-color: var(--c-line-soft); }
+.cf .crewlet-codeblock__lang { text-transform: none; letter-spacing: normal; }
+/* The face is named here too: a browser gives every `pre` its own, which the kit's block does not undo. */
+.cf .crewlet-codeblock__pre { padding: var(--s3) var(--s4); font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-variant-ligatures: none; }
+
+/* A table is a card with no line round it, and its thin lines stop short of the card's edge. `overflow: clip` rounds the corners without making a scroll box, so the head can stick to the page's bars. */
+.tf { --tf-side: 22px; box-sizing: border-box; width: 100%; padding: 6px var(--tf-side) 8px; border-radius: 22px; background: var(--c-tile); overflow: clip; }
+.tf > table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 14px; line-height: 20px; }
+.tf th { position: sticky; top: var(--above); z-index: 2; box-sizing: border-box; height: 42px; padding: 0 10px; border-bottom: 1px solid var(--c-line-soft); background: var(--c-tile); color: var(--c-dim); font-size: 13px; line-height: 18px; font-weight: 400; text-align: left; white-space: nowrap; }
+.tf td { padding: 12px 10px; border-bottom: 1px solid var(--c-line-soft); color: var(--c-quiet); font-size: 13px; vertical-align: top; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tf :is(th, td):first-child { padding-left: 0; }
+.tf :is(th, td):last-child { padding-right: 0; }
+.tf td:first-child, .tf td.tf-say { color: var(--c-ink-2); font-size: 14px; }
+.tf td.t-mono { color: var(--c-ink); font-size: 13px; }
+.tf td[data-none] { color: var(--c-dim); }
+.tf tr:last-child > td { border-bottom: 0; }
+/* `break-word`, not `anywhere`: a column is never made narrower than its longest word. */
+.tf-wrap td { white-space: normal; overflow-wrap: break-word; text-overflow: clip; }
+.tf-wrap > table { table-layout: auto; }
+@media (max-width: 760px) {
+  .tf { --tf-side: 16px; border-radius: 18px; overflow-x: auto; }
+  .tf > table { min-width: 560px; }
+  .tf th { position: static; }
+  /* Sentences are read, not scrolled for: the row is a block, two short cells share a line, and a cell with nothing in it is left out. */
+  .tf-wrap > table, .tf-wrap > table > tbody { display: block; min-width: 0; }
+  .tf-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tf-wrap tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--c-line-soft); }
+  .tf-wrap tr:last-child { border-bottom: 0; }
+  .tf-wrap td { display: block; padding: 0; border: 0; }
+  .tf-wrap td:is(:first-child, :last-child, :nth-child(2):nth-last-child(2)) { grid-column: 1 / -1; }
+  .tf-wrap td:first-child { color: var(--c-ink); font-weight: 500; }
+  .tf-wrap td[data-none] { display: none; }
+  .tf-wrap td[data-head]:not(:first-child)::before { content: attr(data-head); display: block; font-family: var(--font-sans); font-size: 13px; line-height: 20px; color: var(--c-dim); }
+  /* With two columns the first row says the head for all of them. */
+  .tf-wrap tr:not(:first-child) > td:nth-child(2):last-child::before { display: none; }
+}
+
+/* The copy button's two words share one cell, so the button keeps its width when the word changes. */
+.cpy-words { display: inline-grid; }
+/* The word that leaves goes at once and the one that comes fades in, so the two are never read through each other. */
+.cpy-words > span { grid-area: 1 / 1; }
+.cpy-words > span:last-child, .cpy-words[data-done] > span:first-child { opacity: 0; }
+.cpy-words:not([data-done]) > span:first-child, .cpy-words[data-done] > span:last-child { opacity: 1; transition: opacity var(--motion-duration-base) var(--motion-easing-out); }
+
+/* A single command: the kit's one-line panel, its words where the code's begin. */
+.cf-line .crewlet-copyable { padding-left: var(--s4); }
+/* One line stays one line and scrolls in its frame, as code does; its copy control keeps its place. */
+.cf-line .crewlet-copyable--block .crewlet-copyable__value { min-width: 0; white-space: pre; overflow-x: auto; overflow-wrap: normal; scrollbar-width: none; }
+.cf-line .crewlet-copyable__value wbr { display: none; }

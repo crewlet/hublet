@@ -1,0 +1,7 @@
+.nt { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: var(--c-quiet); }
+.nt > svg { flex: none; margin-top: 2px; color: var(--c-dim); }
+.nt > p { flex: 1; min-width: 0; text-wrap: pretty; }
+/* It asks for a look first: a card of its own with an amber sign, before everything else on the page. */
+.nt-heed { align-items: center; flex-wrap: wrap; padding: 10px 12px 10px 20px; border-radius: 22px; background: var(--c-tile); color: var(--c-ink-2); }
+.nt-heed > svg { margin-top: 0; color: var(--c-wait-mark); }
+.nt-heed > p { flex-basis: 240px; }

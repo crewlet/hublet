@@ -1,0 +1,28 @@
+package: ghcr.io/crewlet/integrations/atlassian
+repository: crewlet/integrations
+folder: modules/atlassian
+ids: { owner: 264695580, repository: 1512984380 }
+versions:
+  0.5.0:
+    published: 2026-12-29
+    digest: sha256:416d6ba7e345cc53664ef920b377fe4188c2f95c38fe9223fa54040915090a5a
+    changes:
+      - The guide now ends with what to check first
+      - Agents now get more details about what happened and who did it
+      - Agents can now set any field, link issues and work with attachments
+      - "An agent now finds Atlassian's address and its own token in its sandbox"
+  0.5.1:
+    published: 2026-12-29
+    digest: sha256:569112c9dc1e5531c11c986f24a0a3acea17fc29eb39fe4802763cbaef904469
+    changes:
+      - The summary now says what agents do
+  0.5.2:
+    published: 2026-12-30
+    digest: sha256:03cb1612cdfe281fde6efc2a9f47d922ce597a816d581fe911d0204e3877e1c2
+    changes:
+      - "It's now listed under Docs too"
+  0.5.3:
+    published: 2026-12-30
+    digest: sha256:bc13c09ca0ba6dcf5b542770a7b4a359f149d65333722556cf44e40d8e06df89
+    changes:
+      - When someone deletes a comment, agents no longer see a name as its writer

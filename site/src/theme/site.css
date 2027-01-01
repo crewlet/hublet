@@ -1,0 +1,43 @@
+/* The site's own measures, on top of the theme: the column, the type scale, the spacing steps. */
+:root {
+  /* The centred column: 1280 from 1376 up, 358 at 390. Running text never runs wider than the measure. */
+  --col: 1280px; --gutter: 48px; --measure: 720px;
+  /* The bar above the page. */
+  --bar-h: 56px; --above: var(--bar-h);
+  /* Spacing steps: 4 8 12 16 24 32 48 64 96. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  /* Between the sections of a page, and between the blocks of a section. */
+  --gap-section: var(--s7); --gap-block: var(--s5);
+}
+@media (max-width: 760px) { :root { --gutter: 16px; --gap-section: 40px; } }
+
+html { scroll-padding-top: calc(var(--above) + var(--s5)); }
+html, body, #root { height: auto; min-height: 100%; }
+body { background: var(--c-ground); overflow-x: hidden; }
+
+.col { box-sizing: border-box; width: min(var(--col), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.measure { max-width: var(--measure); }
+
+/* Type: two weights, 400 and 500. */
+.t-display { font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.03em; color: var(--c-ink); text-wrap: balance; }
+.t-title { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--c-ink); }
+.t-section { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--c-ink); }
+.t-sub { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--c-ink); }
+.t-lead { font-size: 16px; line-height: 24px; color: var(--c-quiet); text-wrap: pretty; }
+.t-body { font-size: 15px; line-height: 22px; color: var(--c-ink-2); }
+.t-small { font-size: 13px; line-height: 20px; color: var(--c-quiet); }
+.t-label { font-size: 12.5px; line-height: 18px; font-weight: 400; color: var(--c-dim); }
+.t-mono { font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--c-code); font-variant-ligatures: none; }
+@media (max-width: 760px) {
+  .t-display { font-size: 30px; line-height: 36px; }
+  .t-title { font-size: 22px; line-height: 28px; }
+}
+
+/* One line, cut with an ellipsis; give it a title. */
+.cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.site strong { font-weight: 500; color: var(--c-ink); }
+
+/* A link in a sentence or a cell: the link ink, underlined only under the pointer. */
+.site a { text-decoration: none; }
+.site a:where(:not([class])):hover { text-decoration: underline; text-underline-offset: 3px; }

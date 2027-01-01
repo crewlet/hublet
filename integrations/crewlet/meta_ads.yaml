@@ -1,0 +1,28 @@
+package: ghcr.io/crewlet/integrations/meta_ads
+repository: crewlet/integrations
+folder: modules/meta_ads
+ids: { owner: 264695580, repository: 1512984380 }
+versions:
+  0.1.0:
+    published: 2026-12-28
+    digest: sha256:9681e6a3db9d2bf848918a9a3ffc582db01df06e0adecc14bb66d5c585a0f22a
+    changes:
+      - A wrong day in an ad schedule is now ignored
+      - The amount a change adds to the daily total now stays the same while an admin reads the request
+      - An earlier end date now counts toward the spending limit
+      - Added Meta Ads
+  0.2.0:
+    published: 2026-12-28
+    digest: sha256:ee27e9d79ab983238c10b8f929c817c1502e2c4de63e155c4e9d318a702785c8
+    changes:
+      - An agent can now have its own system user
+  0.2.1:
+    published: 2026-12-29
+    digest: sha256:4ad7dd5858772774b803fee5d10a0e5414ac7b0b75bcc623737fbebe0bac53f5
+    changes:
+      - If an optional token is refused, it now says that you need a new one
+  0.2.2:
+    published: 2026-12-29
+    digest: sha256:ea47e137e23e4109fd11bf201b8c2a81ba39862097151e12529b1b1ec13818a6
+    changes:
+      - "You can no longer use Meta's own MCP server together with this connection"

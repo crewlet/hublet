@@ -1,0 +1,31 @@
+format: 1
+name: acme_translate
+version: 0.1.0
+title: Acme Translate
+summary: Agents translate texts with the company's account.
+category: other
+hosts: [api.translate.example.com]
+
+company:
+  steps:
+    - Create a key under **Account > API keys**.
+  settings:
+    api_key: {kind: secret, label: API key}
+  check:
+    get: https://api.translate.example.com/v1/usage
+
+auth:
+  company:
+    headers: {Authorization: "Bearer {company.api_key}"}
+
+tools:
+  translate:
+    about: Translate a text. Every character counts against the company's allowance.
+    args:
+      text: {about: The text to translate}
+      to: {about: "The code of the language to translate into, such as de"}
+    post: https://api.translate.example.com/v1/translate
+    as: company
+    writes: false
+    json: {text: "{args.text}", target: "{args.to}"}
+    answer: {translation: text}

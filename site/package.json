@@ -1,0 +1,27 @@
+{
+  "name": "hub-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node tools/data.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run data && npm run typecheck && vite build && vite build --ssr src/server.tsx --outDir .ssr && node tools/pages.mjs && node tools/check.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@crewlethq/icons": "0.226.1",
+    "@crewlethq/tokens": "0.226.1",
+    "@crewlethq/ui": "0.226.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}

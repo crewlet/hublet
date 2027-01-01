@@ -1,0 +1,25 @@
+/* Publish: the steps listed at the left, and at the right each one's words with what one copies straight under them. */
+.pb { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: var(--s7); align-items: start; }
+.pb-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-section); }
+.pb-main > .nt { margin-bottom: calc(-1 * var(--s4)); }
+
+/* The list stays in sight. Its rows are those of a documentation's pages, and the ground marks the one being read. */
+.pb-nav { position: sticky; top: calc(var(--above) + var(--s5)); }
+.pb-nav .crewlet-outline__title { padding-inline: 11px; font-size: 12.5px; line-height: 18px; font-weight: 400; color: var(--c-dim); }
+.pb-nav .crewlet-outline__item { padding: 6px 10px 6px 11px; border: 0; border-radius: 9px; color: var(--c-quiet); font-size: 13.5px; line-height: 20px; white-space: pre-wrap; font-variant-numeric: tabular-nums; transition: color var(--motion-duration-fast) var(--motion-easing-out), background-color var(--motion-duration-fast) var(--motion-easing-out); }
+.pb-nav .crewlet-outline__item:hover { color: var(--c-ink); background: var(--c-hover); }
+.pb-nav .crewlet-outline__item--current.crewlet-outline__item--current { color: var(--c-ink); background: var(--c-current); font-weight: 500; }
+
+.pb-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); outline: none; }
+.pb-say { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); max-width: var(--measure); font-size: 15px; line-height: 24px; color: var(--c-ink-2); }
+.pb-say > p { text-wrap: pretty; }
+.pb-say > ul { display: grid; gap: var(--s1); margin: 0; padding-left: 18px; }
+.pb-say li::marker { color: var(--c-faint); }
+.pb-n { margin-right: var(--s2); color: var(--c-dim); font-variant-numeric: tabular-nums; }
+.pb-do { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; }
+/* The kit's list in the type of the words above it. On a phone it folds by itself, a name over what it is. */
+.pb-parts.crewlet-description-list { font-size: 15px; line-height: 24px; }
+.pb-parts .crewlet-description-list__term, .pb-parts .t-mono { color: var(--c-ink); }
+.pb-parts .crewlet-description-list__detail { color: var(--c-ink-2); text-wrap: pretty; }
+@media (min-width: 481px) { .pb-parts.crewlet-description-list { gap: var(--s2) var(--s5); } }
+@media (max-width: 1100px) { .pb { grid-template-columns: minmax(0, 1fr); } .pb-nav { display: none; } }

@@ -1,0 +1,36 @@
+name: Report an integration
+description: It pretends to be somebody else's, does something it doesn't say, or shouldn't be on the Hub.
+title: "Report: "
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If it puts companies at risk right now, or you would have to describe how to attack it, use the [private form](https://github.com/crewlet/hublet/security/advisories/new) instead.
+  - type: input
+    id: integration
+    attributes:
+      label: Integration
+      description: Its address on the Hub.
+      placeholder: https://hub.crewlet.com/acme/translate
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's wrong
+      options:
+        - It pretends to be somebody else's
+        - It does something it doesn't say
+        - Its package or its source is gone
+        - It uses a name or a logo without permission
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: What did you see?
+      description: Leave out keys, tokens and anything private. Everyone can read this.
+    validations:
+      required: true

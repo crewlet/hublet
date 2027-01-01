@@ -1,0 +1,14 @@
+/* Overview: the main column and the version's facts beside it. Under 1100 the facts follow the main column. */
+.ov { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s8); align-items: start; }
+.ov-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); min-width: 0; }
+.ov-not { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-top: var(--s4); }
+.ov-side { position: sticky; top: calc(var(--above) + var(--s5)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); justify-items: start; }
+.ov-facts { display: grid; gap: var(--s2); width: 100%; margin: 0; font-size: 14px; line-height: 20px; }
+.ov-facts > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: var(--s3); align-items: baseline; }
+.ov-facts dt { color: var(--c-dim); font-size: 12.5px; }
+.ov-facts dd { margin: 0; min-width: 0; color: var(--c-ink); overflow-wrap: anywhere; }
+.ov-facts .crewlet-copyable { margin-block: -4px; vertical-align: baseline; }
+@media (max-width: 1100px) {
+  .ov { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-section); }
+  .ov-side { position: static; max-width: var(--measure); }
+}

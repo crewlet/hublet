@@ -1,0 +1,135 @@
+/* The kit's parts in the site's own look, set once. A page never restyles a part of the kit.
+   Where a part reads the kit's properties, those are set on the part itself, so all of its states follow. Elsewhere a doubled class outranks the kit. */
+
+/* Button: 28, 32 or 36 high, a thin line and no ground; the accent for a page's one main act. */
+.crewlet-btn.crewlet-btn {
+  --color-surface-subtle: transparent; --color-surface-elevated: var(--c-hover); --color-surface-pressed: var(--c-hover);
+  --color-border-field: var(--c-line-strong); --color-border-control: var(--c-line-hover);
+  --color-brand-accent-hover: var(--c-accent-hover); --color-brand-accent-active: var(--c-accent-hover);
+  box-sizing: border-box; gap: 6px; border-radius: 10px;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-out), background-color var(--motion-duration-base) var(--motion-easing-out), border-color var(--motion-duration-base) var(--motion-easing-out), color var(--motion-duration-base) var(--motion-easing-out);
+}
+.crewlet-btn.crewlet-btn--small { --crewlet-btn-inset: 11px; min-height: 28px; border-radius: 9px; font-size: 13px; }
+.crewlet-btn.crewlet-btn--medium { --crewlet-btn-inset: 12px; min-height: 32px; font-size: 13.5px; }
+.crewlet-btn.crewlet-btn--large { --crewlet-btn-inset: 14px; min-height: 36px; font-size: 14px; }
+.crewlet-btn.crewlet-btn .crewlet-btn__icon .crewlet-glyph { width: 15px; height: 15px; }
+.crewlet-btn.crewlet-btn--small .crewlet-btn__icon .crewlet-glyph { width: 14px; height: 14px; }
+.crewlet-btn.crewlet-btn:has(> .crewlet-btn__icon:first-child) { padding-left: 9px; }
+/* What stands behind the words says where the button leads, more quietly than they do. */
+.crewlet-btn.crewlet-btn > .crewlet-btn__label + .crewlet-btn__icon { margin: 0 -3px 0 -1px; color: var(--c-quiet); }
+.crewlet-btn.crewlet-btn--primary > .crewlet-btn__label + .crewlet-btn__icon { color: inherit; }
+/* A link that is a button gives under a press as a button does. */
+a.crewlet-btn.crewlet-btn:active { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { a.crewlet-btn.crewlet-btn:active { transform: scale(var(--press)); } }
+
+/* A button that is only a glyph: the bar's, 32 with a glyph of 17. */
+.crewlet-icon-btn.crewlet-icon-btn--md { box-sizing: border-box; width: 32px; height: 32px; }
+.crewlet-icon-btn.crewlet-icon-btn--md .crewlet-glyph { width: 17px; height: 17px; }
+
+/* The pages of one thing: a well of 36, the current one on a raised ground. */
+.crewlet-tabs.crewlet-tabs--pill { --crewlet-tabs-gap: 2px; box-sizing: border-box; padding: 3px; border-color: var(--c-line); border-radius: 10px; background: var(--c-panel); }
+.crewlet-tabs.crewlet-tabs--pill .crewlet-tabs__tab { min-height: 28px; padding: 0 12px; border-radius: 7px; color: var(--c-quiet); font-size: 13px; line-height: 20px; font-weight: 400; }
+.crewlet-tabs.crewlet-tabs--pill .crewlet-tabs__tab:hover:not(.is-active) { background: var(--c-raised); color: var(--c-ink); }
+.crewlet-tabs.crewlet-tabs--pill .crewlet-tabs__tab.is-active { background: var(--c-press); box-shadow: none; color: var(--c-ink); font-weight: 500; }
+
+/* Tag: a word in a thin line, 20 high. */
+.crewlet-tag.crewlet-tag.crewlet-tag--neutral { --crewlet-tag-height: 20px; --crewlet-tag-pad: 7px; --crewlet-tag-fill: var(--c-wash-02); --crewlet-tag-ink: var(--c-quiet); --crewlet-tag-edge: var(--c-line); border-radius: 7px; font-size: 12px; line-height: 16px; font-weight: 400; }
+
+/* What opens the search looks like a field and is pressed like a button. Its key is a quiet letter, not a box. */
+.crewlet-search-trigger.crewlet-search-trigger { box-sizing: border-box; height: 32px; padding: 0 10px; border-color: var(--c-line-strong); border-radius: 10px; background: transparent; color: var(--c-dim); font-size: 13px; line-height: 20px; }
+.crewlet-search-trigger.crewlet-search-trigger:hover { border-color: var(--c-line-hover); background: var(--c-hover); color: var(--c-quiet); }
+.crewlet-search-trigger.crewlet-search-trigger svg { width: 15px; height: 15px; color: var(--c-dim); }
+.crewlet-search-trigger .crewlet-kbd.crewlet-kbd { min-width: 0; padding: 0; border: 0; background: none; color: var(--c-dim); font-size: 12px; line-height: 16px; }
+
+/* A field one types in: 32 high on the panel's ground. Its own edge shows the focus, so there is no second ring inside it. */
+.crewlet-input.crewlet-input:not(.crewlet-input--command) { box-sizing: border-box; min-height: 32px; border-color: var(--c-line); border-radius: 10px; background-color: var(--c-panel); }
+.crewlet-input.crewlet-input:not(.crewlet-input--command, .is-error):hover { border-color: var(--c-line-hover); }
+.crewlet-input.crewlet-input .crewlet-input__control { padding-inline: 10px; font-size: 13.5px; line-height: 20px; }
+.crewlet-input.crewlet-input:not(.crewlet-input--command) .crewlet-input__control { font-size: 13px; }
+.crewlet-input.crewlet-input:not(.crewlet-input--command) .crewlet-input__control:focus-visible { outline: none; }
+.crewlet-input.crewlet-input .crewlet-input__leading + .crewlet-input__control { padding-left: 8px; }
+.crewlet-input.crewlet-input:not(.crewlet-input--command) .crewlet-input__leading { padding-left: 10px; color: var(--c-dim); }
+.crewlet-input.crewlet-input:not(.crewlet-input--command) .crewlet-input__leading svg { width: 15px; height: 15px; }
+.crewlet-input__control.crewlet-input__control::placeholder { color: var(--c-dim); }
+
+/* Select: the height and the line of the button it stands beside. What it opens is a menu like every other. */
+.crewlet-select.crewlet-select { box-sizing: border-box; min-height: 36px; border-color: var(--c-line-strong); border-radius: 10px; background-color: transparent; transition: border-color var(--motion-duration-base) var(--motion-easing-out), background-color var(--motion-duration-base) var(--motion-easing-out); }
+.crewlet-select.crewlet-select:hover { border-color: var(--c-line-hover); background-color: var(--c-hover); }
+.crewlet-select.crewlet-select .crewlet-select__chevron { color: var(--c-dim); }
+/* Pressed or typed into, a field answers with its line and an open select with its ground too. The violet ring is for who comes by keyboard. */
+:root[data-crewlet-focus='pointer'] :is(.crewlet-input.crewlet-input:not(.crewlet-input--command, .is-error):focus-within, .crewlet-select.crewlet-select:focus-within) { border-color: var(--c-line-hover); outline: none; }
+.crewlet-select.crewlet-select:has(> [aria-expanded='true']) { border-color: var(--c-line-hover); background-color: var(--c-hover); }
+.crewlet-select__menu.crewlet-select__menu { --crewlet-select-menu-max-height: 24rem; border-color: var(--c-menu-line); border-radius: 12px; background: var(--c-menu); box-shadow: var(--menu-shadow); }
+/* On a phone it stays short enough to open downwards, clear of the bars. */
+@media (max-width: 760px) { .crewlet-select__menu.crewlet-select__menu { --crewlet-select-menu-max-height: 18rem; } }
+.crewlet-select__menu.crewlet-select__menu .crewlet-listbox { padding: 6px; }
+.crewlet-select__menu.crewlet-select__menu .crewlet-listbox__option.crewlet-listbox__option { height: 34px; padding-inline: 10px; border-radius: 8px; font-size: 13.5px; font-weight: 400; }
+.crewlet-select__menu.crewlet-select__menu .crewlet-listbox__option:is(.is-highlight, :hover) { background: var(--c-menu-hover); }
+.crewlet-select__menu.crewlet-select__menu .crewlet-listbox__option.crewlet-listbox__option.is-selected { background: var(--c-violet-20); }
+
+/* The palette: a sheet with no edge, rows of 38, the one Enter would open on violet. */
+.crewlet-modal.crewlet-modal--dialog.crewlet-palette { border: 0; border-radius: 24px; background: var(--c-panel); box-shadow: 0 32px 90px -24px var(--c-shade-100); }
+.crewlet-palette .crewlet-palette__bar { box-sizing: border-box; min-height: 54px; padding-inline: 14px; }
+.crewlet-palette .crewlet-palette__bar svg { width: 17px; height: 17px; }
+.crewlet-palette .crewlet-palette__results { padding: 8px; }
+.crewlet-palette .crewlet-listbox__heading.crewlet-listbox__heading { padding: 10px 10px 4px; font-size: 12.5px; }
+.crewlet-palette .crewlet-listbox__option.crewlet-palette__row { box-sizing: border-box; gap: 12px; min-height: 38px; padding: 6px 10px; border-radius: 9px; color: var(--c-ink-2); font-size: 14px; line-height: 20px; }
+.crewlet-palette .crewlet-listbox__option.crewlet-palette__row:hover { background: var(--c-hover); }
+.crewlet-palette .crewlet-listbox__option.crewlet-palette__row[aria-selected='true'] { background: var(--c-current); }
+.crewlet-palette .crewlet-palette__label { font-weight: 400; }
+.crewlet-palette .crewlet-palette__hint { margin-left: 6px; font-size: 13px; }
+/* The bar shows where one types, so the field draws no ring of its own. */
+.crewlet-palette__field input:focus-visible, .crewlet-palette__bar input:focus-visible { outline: none; }
+.crewlet-palette .crewlet-modal__footer.crewlet-modal__footer { background: none; }
+
+/* Code: its own colours, on the panel's ground. */
+.crewlet-codeblock.crewlet-codeblock {
+  --color-syntax-function: var(--c-sx-key); --color-syntax-string: var(--c-sx-string); --color-syntax-number: var(--c-sx-number); --color-syntax-keyword: var(--c-sx-word); --color-syntax-type: var(--c-sx-word); --color-syntax-punctuation: var(--c-sx-mark); --color-syntax-comment: var(--c-sx-note);
+  border-color: var(--c-line); border-radius: var(--radius-row); background: var(--c-panel);
+}
+.crewlet-inline-code.crewlet-inline-code { font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: var(--c-line-soft); color: var(--c-ink); }
+/* A line to copy: in the look of the code it is. The short one is as high as a small button. */
+.crewlet-copyable.crewlet-copyable--block { border-color: var(--c-line); border-radius: var(--radius-row); background: var(--c-panel); }
+.crewlet-copyable.crewlet-copyable--compact { box-sizing: border-box; min-height: 28px; padding-left: 9px; border-color: var(--c-line); border-radius: 9px; background: var(--c-panel); }
+
+/* Menus, and the one tip. */
+.crewlet-menu--in-host { transform-origin: top right; }
+.crewlet-menu.crewlet-menu { padding: 6px; min-width: 200px; border-color: var(--c-menu-line); border-radius: 12px; background: var(--c-menu); box-shadow: var(--menu-shadow); }
+.crewlet-menu .crewlet-menu__item.crewlet-menu__item { gap: 10px; min-height: 34px; padding: 0 10px; border-radius: 8px; font-size: 13.5px; line-height: 20px; color: var(--c-ink); }
+.crewlet-menu .crewlet-menu__item.crewlet-menu__item:is(:hover, :focus):not(.is-disabled) { background: var(--c-menu-hover); outline: none; }
+.crewlet-menu .crewlet-menu__item.crewlet-menu__item.is-danger, .crewlet-menu .crewlet-menu__item.is-danger .crewlet-menu__icon.crewlet-menu__icon { color: var(--c-bad-ink); }
+.crewlet-menu .crewlet-menu__item.crewlet-menu__item.is-danger:is(:hover, :focus) { background: var(--c-bad-ink-14); color: var(--c-bad-ink-hover); }
+.crewlet-tooltip.crewlet-tooltip { max-width: 300px; padding: 5px 9px; border-color: var(--c-menu-line); border-radius: 8px; background: var(--c-menu); box-shadow: var(--menu-shadow); color: var(--c-ink); font-size: 12px; line-height: 16px; font-weight: 500; }
+
+/* A dialog lies on a veil. */
+.crewlet-modal-overlay--dialog.crewlet-modal-overlay--dialog { background: var(--c-veil); }
+
+/* A list grows from the middle of its button's edge. */
+.crewlet-select__list.crewlet-select__list { transform-origin: top center; }
+
+/* A chosen option's words and its tick stand on the middle of their row. Heads inside a list are words, not capitals. */
+.crewlet-select__menu .crewlet-select__option { box-sizing: border-box; align-items: center; min-height: 34px; padding-block: calc((34px - 1.5em) / 2); }
+.crewlet-select__menu .crewlet-select__option-tick { margin-top: 0; }
+.crewlet-listbox__heading.crewlet-listbox__heading { padding: 6px 10px 4px; font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--c-dim); }
+
+/* The checkbox: a quiet open square until it is chosen, then filled, with its tick or, for a mixed one, a dash. Forced colours get the browser's own. */
+.crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control {
+  appearance: none; position: relative; box-sizing: border-box; width: 15px; height: 15px; border: 1px solid var(--c-line-hover); border-radius: 5px; background: transparent;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-out), border-color var(--motion-duration-fast) var(--motion-easing-out);
+}
+.crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control:hover { border-color: var(--c-quiet); }
+.crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control:is(:checked, :indeterminate) { border-color: var(--c-accent); background: var(--c-accent); }
+.crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control::before {
+  content: ''; position: absolute; inset: 2px; background: var(--c-on-accent); clip-path: polygon(14% 47%, 5% 58%, 40% 90%, 96% 21%, 85% 11%, 39% 66%); transform: scale(0.6); opacity: 0;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-out), opacity var(--motion-duration-fast) var(--motion-easing-out);
+}
+.crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control:indeterminate::before { clip-path: inset(40% 5%); }
+.crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control:is(:checked, :indeterminate)::before { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .crewlet-checkbox:active .crewlet-checkbox__control.crewlet-checkbox__control:not(:disabled) { scale: 0.9; } }
+@media (forced-colors: active) {
+  .crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control { appearance: auto; }
+  .crewlet-checkbox .crewlet-checkbox__control.crewlet-checkbox__control::before { content: none; }
+}
+
+/* The name over a group of them is a word, not capitals. */
+.crewlet-label.crewlet-label, .crewlet-label.crewlet-label .crewlet-label__text { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--c-dim); }

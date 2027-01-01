@@ -1,0 +1,42 @@
+name: List an integration
+description: Get an integration onto hub.crewlet.com. Send this form once for each integration.
+title: "List an integration"
+labels: [integration]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First [publish your package](https://hub.crewlet.com/publish) and make it public. Then tell us where it is.
+
+        A check reads the package and answers here within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it. You send this form only once: new versions are found by themselves.
+  - type: input
+    id: package
+    attributes:
+      label: Package address
+      description: On `ghcr.io`, without a version.
+      placeholder: ghcr.io/acme/crewlet-translate
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Source repository
+      description: Public, and in the same GitHub account as the package.
+      placeholder: acme/crewlet-translate
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Folder in the repository
+      description: Only if `module.yaml` isn't at the top of it.
+      placeholder: integrations/translate
+    validations:
+      required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I may publish this integration, and I agree to the [rules](https://github.com/crewlet/hublet/blob/main/RULES.md).
+          required: true

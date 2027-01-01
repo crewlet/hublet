@@ -1,0 +1,70 @@
+name: new versions
+
+# Once an hour: looks for new versions of what is listed, and keeps one pull request for each integration that has any.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+# One at a time and none ended midway, so two runs never write the same branch.
+concurrency:
+  group: new-versions
+  cancel-in-progress: false
+
+jobs:
+  read:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.look.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      - run: npm ci --ignore-scripts
+      - id: look
+        run: |
+          node scripts/new-versions.mjs read result.json
+          if [ "$(cat result.json)" != '[]' ]; then echo found=true >> "$GITHUB_OUTPUT"; fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.look.outputs.found
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result
+          path: result.json
+          if-no-files-found: error
+          retention-days: 7
+
+  write:
+    needs: read
+    if: needs.read.outputs.found
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write # starts the checks of the pull requests
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+      - run: node scripts/new-versions.mjs write "$RUNNER_TEMP/result/result.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

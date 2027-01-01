@@ -1,0 +1,21 @@
+// The kit's own stylesheet for every component the site uses, named once here (vite.config.ts says why). Add a line when you use another.
+import 'kit-css:Button';
+import 'kit-css:IconButton';
+import 'kit-css:SearchTrigger';
+import 'kit-css:CommandPalette';
+import 'kit-css:Modal';
+import 'kit-css:Input';
+import 'kit-css:Checkbox';
+import 'kit-css:Listbox';
+import 'kit-css:Outline';
+import 'kit-css:Tabs';
+import 'kit-css:Tag';
+import 'kit-css:CodeBlock';
+import 'kit-css:Copyable';
+import 'kit-css:InlineCode';
+import 'kit-css:Kbd';
+import 'kit-css:Select';
+import 'kit-css:Menu';
+import 'kit-css:Tooltip';
+import 'kit-css:DescriptionList';
+import 'kit-css:VisuallyHidden';

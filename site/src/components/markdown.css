@@ -1,0 +1,19 @@
+/* README text. Words keep to the measure; a frame (code, table) may take the whole column. */
+.md { display: flow-root; font-size: 15px; line-height: 24px; color: var(--c-ink-2); }
+.md :where(ul, ol) { margin: 0; padding-left: 22px; }
+.md > * + * { margin-top: var(--s4); }
+.md > :is(p, ul, ol, blockquote, h2, h3, h4) { box-sizing: border-box; max-width: var(--measure); }
+.md :is(h2, h3, h4) { color: var(--c-ink); font-weight: 500; }
+.md h2 { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
+.md h3 { font-size: 17px; line-height: 24px; }
+.md h4 { font-size: 15px; line-height: 22px; }
+.md > :is(h2, h3, h4):not(:first-child) { margin-top: var(--s6); }
+.md li + li, .md li > :is(ul, ol) { margin-top: var(--s2); }
+.md li::marker { color: var(--c-faint); }
+.md li > p { margin: 0; }
+.md li > * + * { margin-top: var(--s2); }
+.md blockquote { margin-inline: 0; padding-left: var(--s4); border-left: 2px solid var(--c-line-strong); color: var(--c-quiet); }
+.md hr { border: 0; border-top: 1px solid var(--c-line); }
+.md .tf td { line-height: 22px; }
+/* A short name in code moves to the next line whole. */
+.md-whole { white-space: nowrap; }
