@@ -31,7 +31,7 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 | Somebody sends the form | `submission` reads the package, then opens a pull request | One of us |
 | An author publishes a version | `new versions` finds it within an hour and opens a pull request | One of us |
 | A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
-| Something lands on `main` | `deploy` builds the website again | Nobody |
+| A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
 
 Crewlet's engine doesn't read this list yet. It offers what is in [crewlet/integrations](https://github.com/crewlet/integrations/tree/main/store). You can install everything else by its address.
 
