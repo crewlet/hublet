@@ -26,14 +26,19 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 | An author publishes a version | `new versions` finds it within an hour and opens a pull request | One of us |
 | A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
+| A listing changes on `main` | `store` reads every listed version, then signs the list and publishes it | Nobody |
 
 Crewlet's engine doesn't read this list yet. It offers what is in [crewlet/integrations](https://github.com/crewlet/integrations/tree/main/store). You can install everything else by its address.
 
-Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged.
+The signed list is at `ghcr.io/crewlet/hublet/store`. The key that signs it is in the environment `store`, which only `main` can use.
+
+If a listed version can't be downloaded anymore, no new list comes out until you take that version off. The list that's out stays.
+
+Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged. The engine's own checks (`make listed-modules` in [crewlet/crewlet](https://github.com/crewlet/crewlet)) run `scripts/store.mjs` from `main` too.
 
 ## Listings
 
-One file for each package, `integrations/<GitHub account>/<name>.yaml`. The name is the one in the package's `module.yaml`.
+One file for each package, `integrations/<GitHub account>/<name>.yaml`. The name is the one in the package's `module.yaml`, and each name can be listed only once.
 
 ```yaml
 package: ghcr.io/acme/crewlet-translate

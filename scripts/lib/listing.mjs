@@ -21,6 +21,13 @@ const isLine = (text) => typeof text === 'string' && text.trim() !== '' && text.
 export const isRepository = (value) => typeof value === 'string' && REPOSITORY.test(value);
 export const isFolder = (value) => typeof value === 'string' && IN_REPOSITORY.test(value);
 export const fileOf = (publisher, name) => `${FOLDER}/${publisher}/${name}.yaml`;
+/** The account and the package's name that a listing's path holds. */
+export const partsOf = (file) => { const [, publisher, last] = file.split('/'); return { publisher, name: last.replace(/\.yaml$/, '') }; };
+/** Who makes it, as people read it: the account as it is written on GitHub. */
+export const publisherOf = ({ repository }) => { const [owner] = repository.split('/'); return owner === 'crewlet' ? 'Crewlet' : owner; };
+
+/** The other listing that has the same name, if there is one. Crewlet tells packages apart by their own name alone, so each name is listed once. */
+export const takenBy = (file, all = files()) => all.find((other) => other !== file && partsOf(other).name === partsOf(file).name);
 
 /** What is wrong with a listing, a sentence for each thing. `file` is its path in this repository. */
 export const problemsOf = (file, listing) => {
