@@ -12,6 +12,8 @@ export const DIGEST = /^sha256:[a-f0-9]{64}$/;
 const PACKAGE = /^ghcr\.io(\/[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*){2,}$/;
 
 export const isPackage = (address) => typeof address === 'string' && address.length <= 255 && PACKAGE.test(address);
+/** Where the package of a repository is: under the repository's name, and the folder's if the integration is in one. scripts/publish.sh puts it there. */
+export const packageOf = (repository, folder) => `${HOST}/${[repository, ...(folder ? [folder.split('/').at(-1)] : [])].join('/')}`.toLowerCase();
 /** The account in a package's address. */
 export const ownerOf = (address) => address.split('/')[1];
 
@@ -73,7 +75,7 @@ export const open = async (address) => {
     async digest(version) {
       const { layers } = JSON.parse(await read(await get(`manifests/${version}`, MANIFEST), MAX_ANSWER));
       const digest = layers?.[0]?.digest;
-      if (layers?.length !== 1 || !DIGEST.test(digest)) throw new Error(`${address}:${version} isn't a Crewlet package. Publish it with "crewlet module push".`);
+      if (layers?.length !== 1 || !DIGEST.test(digest)) throw new Error(`${address}:${version} isn't a Crewlet package.`);
       return digest;
     },
     async file(digest) {

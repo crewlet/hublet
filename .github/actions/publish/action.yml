@@ -1,0 +1,20 @@
+name: publish an integration
+description: Packs the integration in this repository and publishes it as a package of the same GitHub account, ready for the Crewlet Hub.
+# An action and not a whole workflow, so an integration with a program can build it in a step before this one.
+inputs:
+  folder:
+    description: Where module.yaml is, if it isn't at the top of the repository.
+    default: ""
+  check:
+    description: Say true to check the integration and publish nothing.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - run: '"$GITHUB_ACTION_PATH/../../../scripts/publish.sh"'
+      shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+        CHECK: ${{ inputs.check }}
+        CREWLET_REGISTRY_USER: ${{ github.actor }}
+        CREWLET_REGISTRY_TOKEN: ${{ github.token }}

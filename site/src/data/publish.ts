@@ -8,6 +8,6 @@ export const COMMANDS = {
   pack: 'crewlet module pack .',
   try: `crewlet module try . translate -args '{"text": "Good morning", "to": "de"}'`,
   add: 'crewlet module add ./acme_translate-0.1.0.tar.gz',
-  push: 'CREWLET_REGISTRY_USER=acme CREWLET_REGISTRY_TOKEN=... crewlet module push . ghcr.io/acme/crewlet-translate',
+  tag: 'git tag v0.1.0 && git push origin v0.1.0',
   sdk: 'go get github.com/crewlet/integrations/sdk/go',
 };

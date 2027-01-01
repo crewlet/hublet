@@ -12,6 +12,7 @@ export const LINKS = {
   github: HUB,
   form: `${HUB}/issues/new?template=integration.yml`,
   rules: `${HUB}/blob/main/RULES.md`,
+  action: `${HUB}/tree/main/.github/actions/publish`,
   security: `${HUB}/blob/main/SECURITY.md`,
   licence: `${HUB}/blob/main/LICENSE`,
   // These three pages are not on the documentation site yet.
