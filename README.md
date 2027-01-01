@@ -86,7 +86,7 @@ If the repository belongs to an organization, [make your membership public](http
 
 1. An automatic check reads your integration and answers in the issue within a few minutes.
 2. If everything is fine, it opens a pull request for you.
-3. One of us compares it with the [rules](RULES.md) and merges it. A few minutes later, your integration is on the Hub.
+3. One of us compares it with the [rules](RULES.md) and merges it. A few minutes later, your integration is on the Hub. Within about an hour, Crewlet offers it in its dashboard too.
 
 ## If the check finds a problem
 

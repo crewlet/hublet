@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { files, readListing, ROOT, versionsOf } from '../../scripts/lib/listing.mjs';
+import { files, partsOf, publisherOf, readListing, ROOT, versionsOf } from '../../scripts/lib/listing.mjs';
 import { logoProblem, readPackage } from '../../scripts/lib/package.mjs';
 import { open } from '../../scripts/lib/registry.mjs';
 
@@ -67,7 +67,7 @@ const logoOf = (svg, id) => {
 };
 
 const read = async (file) => {
-  const listing = readListing(file), [, publisher, last] = file.split('/'), key = last.replace(/\.yaml$/, ''), crewlet = publisher === 'crewlet';
+  const listing = readListing(file), { publisher, name: key } = partsOf(file), crewlet = publisher === 'crewlet';
   const order = versionsOf(listing).reverse(), version = order[0], held = await packageOf(listing.package, listing.versions[version].digest);
   const m = held.definition, readme = (crewlet ? guideOf(key, held.readme) : held.readme).replace(PICTURE, ''), title = /^# +(.+)$/m;
   const module = {
@@ -100,7 +100,7 @@ for (const { id } of apps) { if (ids.has(id)) throw new Error(`Two integrations 
 const LABEL = { chat: 'Chat', work: 'Work', docs: 'Docs', code: 'Code', alerts: 'Alerts', cloud: 'Cloud', mobile: 'Mobile', advertising: 'Advertising', analytics: 'Analytics', design: 'Design', support: 'Support', sales: 'Sales', payments: 'Payments', ad_revenue: 'Ad revenue', other: 'Other' };
 const inUse = new Set(apps.map((a) => a.category));
 for (const category of inUse) if (!LABEL[category]) throw new Error(`The category ${category} has no name here.`);
-const publishers = [...new Map(modules.map((m) => [m.publisher, { id: m.publisher, name: m.publisher === 'crewlet' ? 'Crewlet' : m.repository.split('/')[0] }])).values()];
+const publishers = [...new Map(modules.map((m) => [m.publisher, { id: m.publisher, name: publisherOf(m) }])).values()];
 fs.writeFileSync(path.join(SITE, 'src/data/hub.json'), JSON.stringify({ categories: Object.keys(LABEL).filter((id) => inUse.has(id)).map((id) => ({ id, label: LABEL[id] })), publishers, modules, apps }));
 console.log(`${apps.length} integrations in ${modules.length} packages, ${modules.reduce((n, m) => n + m.versions.length, 0)} versions.`);
 const left = Object.keys(NEW).filter((text) => !used.has(text));
