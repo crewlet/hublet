@@ -3,7 +3,7 @@ name: ci
 # Checks the listings a change touches, the scripts, and that the website still builds.
 on:
   pull_request:
-  # A pull request that a workflow opens starts no other workflow, so those that open one ask for this by name.
+  # By hand on main, to read every listed version again.
   workflow_dispatch:
 
 permissions: {}

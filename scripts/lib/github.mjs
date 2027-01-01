@@ -31,15 +31,14 @@ export const putFile = async ({ branch, path, text, message }) => {
 export const pullFrom = async (branch) => (await call('GET', `/repos/${here()}/pulls?state=all&per_page=1&head=${here().split('/')[0]}:${encodeURIComponent(branch)}`))[0];
 
 /**
- * Opens the branch's pull request, or brings it up to date, and starts its checks. A workflow's own token starts no
- * workflow by opening a pull request, so the checks are asked for by name.
+ * Opens the branch's pull request, or brings it up to date. GitHub holds the checks of one that a workflow opened until
+ * somebody who may write here starts them, so `body` begins with how.
  */
 export const propose = async ({ branch, title, body }) => {
-  const repo = `/repos/${here()}`, last = await pullFrom(branch);
+  const repo = `/repos/${here()}`, last = await pullFrom(branch), text = `To start the checks, choose **Approve workflows to run** below.\n\n${body}`;
   const pull = last?.state === 'open'
-    ? await call('PATCH', `${repo}/pulls/${last.number}`, { title, body })
-    : await call('POST', `${repo}/pulls`, { title, body, head: branch, base: 'main' });
-  await call('POST', `${repo}/actions/workflows/ci.yml/dispatches`, { ref: branch });
+    ? await call('PATCH', `${repo}/pulls/${last.number}`, { title, body: text })
+    : await call('POST', `${repo}/pulls`, { title, body: text, head: branch, base: 'main' });
   return pull.number;
 };
 
