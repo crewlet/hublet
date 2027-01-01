@@ -5,7 +5,6 @@ import { DescriptionList, type DescriptionListEntry } from '@crewlethq/ui/Descri
 import { InlineCode } from '@crewlethq/ui/InlineCode';
 import { useTitle } from '../../app/title';
 import { Code, Command } from '../../components/Code';
-import { Notice } from '../../components/Notice';
 import { PageHead } from '../../components/PageHead';
 import { LINKS } from '../../data/links';
 import { COMMANDS } from '../../data/publish';
@@ -43,7 +42,6 @@ export function Publish() {
       <div className="pb">
         <Steps />
         <div className="pb-main">
-          <Notice>No Crewlet release supports modules yet. For now, you need a build of Crewlet's main branch, and the format may still change.</Notice>
           <Step id="write" say={<>
             <p>You write an integration as a module, which is a folder with a <InlineCode>module.yaml</InlineCode> file in it. The file says what the app needs, which events trigger agents, and what agents can do. Here's a complete one.</p>
             <ul>

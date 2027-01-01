@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import { Copyable } from '@crewlethq/ui/Copyable';
 import { CopyButton } from '../../components/CopyButton';
-import { Notice } from '../../components/Notice';
 import { addressOf, type Module } from '../../data/hub';
 import './install.css';
 
@@ -25,7 +24,6 @@ export function InstallBox({ module, version }: { module: Module; version: strin
         <div><dt>In the dashboard</dt><dd><ol className="ib-way" aria-label="Where to paste it">{WAY.map((w) => <li key={w}>{w}</li>)}</ol></dd></div>
         <div><dt>In a terminal</dt><dd><Copyable variant="compact" value={command} ariaLabel="Copy the command" /></dd></div>
       </dl>
-      <Notice>No Crewlet release can install integrations from the Hub yet. For now, use a build of Crewlet's main branch. The package format may still change.</Notice>
     </section>
   );
 }
