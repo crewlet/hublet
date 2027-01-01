@@ -5,7 +5,8 @@ import path from 'node:path';
 const DIST = path.resolve(import.meta.dirname, '../dist'), problems = [];
 const pages = fs.readdirSync(DIST, { recursive: true }).filter((file) => file.endsWith('.html'));
 const routes = new Set(pages.map((file) => (file === 'index.html' ? '/' : `/${file.replaceAll(path.sep, '/').replace(/\.html$/, '')}`)));
-const plain = (text) => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'");
+/** In one pass, so what was escaped twice is unescaped once. */
+const plain = (text) => text.replace(/&(amp|quot|#x27|lt|gt);/g, (_, name) => ({ amp: '&', quot: '"', '#x27': "'", lt: '<', gt: '>' })[name]);
 
 for (const file of pages) {
   const html = fs.readFileSync(path.join(DIST, file), 'utf8'), wrong = (what) => problems.push(`${file}: ${what}`);
