@@ -8,7 +8,7 @@ export function Foot() {
     <footer className="ft">
       <div className="col ft-in">
         <nav className="ft-nav" aria-label="Crewlet">{OUT.map(([label, to]) => <a key={label} href={to} target="_blank" rel="noreferrer">{label}</a>)}</nav>
-        <span className="ft-own">© 2026 Crewlet</span>
+        <span className="ft-own">© 2027 Crewlet</span>
       </div>
     </footer>
   );

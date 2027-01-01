@@ -1,7 +1,6 @@
 /* Publish: the steps listed at the left, and at the right each one's words with what one copies straight under them. */
 .pb { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: var(--s7); align-items: start; }
 .pb-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-section); }
-.pb-main > .nt { margin-bottom: calc(-1 * var(--s4)); }
 
 /* The list stays in sight. Its rows are those of a documentation's pages, and the ground marks the one being read. */
 .pb-nav { position: sticky; top: calc(var(--above) + var(--s5)); }

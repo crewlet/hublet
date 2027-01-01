@@ -6,6 +6,28 @@ The engine's [contributing guide](https://github.com/crewlet/crewlet/blob/main/C
 
 One pull request changes one listing, the scripts or the website.
 
+## What is here
+
+| Folder | What it is for |
+|---|---|
+| [`integrations/`](integrations) | The list: one file for each package, in a folder for each GitHub account |
+| [`scripts/`](scripts) | The checks, and what the workflows run |
+| [`site/`](site) | The website |
+| [`.github/`](.github) | The forms and the workflows |
+
+Crewlet's own integrations are made in [crewlet/integrations](https://github.com/crewlet/integrations), and they're listed here like everyone else's.
+
+## How a change gets to the Hub
+
+| What happens | What starts | Who decides |
+|---|---|---|
+| Someone sends the form | `submission` reads the package, then opens a pull request | One of us |
+| An author publishes a version | `new versions` finds it within an hour and opens a pull request | One of us |
+| A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
+| A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
+
+Crewlet's engine doesn't read this list yet. It offers what is in [crewlet/integrations](https://github.com/crewlet/integrations/tree/main/store). You can install everything else by its address.
+
 ## Listings
 
 One file for each package, `integrations/<GitHub account>/<name>.yaml`. The name is the one in the package's `module.yaml`.
