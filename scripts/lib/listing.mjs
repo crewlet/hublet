@@ -44,7 +44,7 @@ export const problemsOf = (file, listing) => {
     if (!it || typeof it !== 'object') { wrong.push(`${version} needs published and digest.`); continue; }
     only(it, ['published', 'digest', 'changes'], version);
     say(isDay(it.published), `${version}: published has to be a day, such as 2026-12-30.`);
-    say(DIGEST.test(it.digest), `${version}: digest has to be the sha256 that "crewlet module push" printed.`);
+    say(DIGEST.test(it.digest), `${version}: digest has to be the sha256 that was printed when it was published.`);
     say(it.changes === undefined || (Array.isArray(it.changes) && it.changes.length > 0 && it.changes.every(isLine)), `${version}: changes has to be a list of short lines.`);
   }
   return wrong;

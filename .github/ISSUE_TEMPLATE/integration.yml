@@ -6,22 +6,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        First [publish your package](https://hub.crewlet.com/publish) and make it public. Then tell us where it is.
+        First [publish your integration](https://hub.crewlet.com/publish#publish) from its repository. Then tell us which one it is.
 
-        A check reads the package and answers here within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it. You send this form only once: new versions are found by themselves.
-  - type: input
-    id: package
-    attributes:
-      label: Package address
-      description: On `ghcr.io`, without a version.
-      placeholder: ghcr.io/acme/crewlet-translate
-    validations:
-      required: true
+        A check reads your package and answers here within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it. You send this form only once: new versions are found by themselves.
   - type: input
     id: repository
     attributes:
-      label: Source repository
-      description: Public, and in the same GitHub account as the package.
+      label: Repository
+      description: The public one on GitHub that you published it from.
       placeholder: acme/crewlet-translate
     validations:
       required: true

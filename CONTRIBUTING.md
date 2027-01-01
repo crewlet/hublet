@@ -21,12 +21,15 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 
 | What happens | What starts | Who decides |
 |---|---|---|
+| An author pushes a version tag | [`publish`](.github/actions/publish), an action in their own workflow, checks the integration and publishes it in their account | The author |
 | Someone sends the form | `submission` reads the package, then opens a pull request | One of us |
 | An author publishes a version | `new versions` finds it within an hour and opens a pull request | One of us |
 | A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
 
 Crewlet's engine doesn't read this list yet. It offers what is in [crewlet/integrations](https://github.com/crewlet/integrations/tree/main/store). You can install everything else by its address.
+
+Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged.
 
 ## Listings
 
@@ -46,10 +49,10 @@ versions:
 
 | Field | What it holds |
 |---|---|
-| `package` | The package's address on `ghcr.io`, without a version |
+| `package` | The package's address on `ghcr.io`, without a version: the repository's name, then the folder's own name if there is one |
 | `repository`, `folder` | Where its source is. `folder` only if that isn't the top of the repository |
 | `ids` | GitHub's numbers for the account and the repository. They stay the same after a rename, and they're different if somebody else takes the name |
-| `versions` | Every version offered. `digest` is what `crewlet module push` printed. It never changes |
+| `versions` | Every version offered. `digest` was printed when it was published. It never changes |
 | `changes` | What the version changed, in a few short lines. You can leave it out |
 
 Everything else the Hub shows is read from the package.

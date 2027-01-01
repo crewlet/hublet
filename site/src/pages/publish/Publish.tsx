@@ -9,6 +9,7 @@ import { PageHead } from '../../components/PageHead';
 import { LINKS } from '../../data/links';
 import { COMMANDS } from '../../data/publish';
 import module from './samples/module.yaml?raw';
+import workflow from './samples/publish.yml?raw';
 import { Step, Steps } from './Step';
 import './publish.css';
 
@@ -69,14 +70,20 @@ export function Publish() {
             <Command line={COMMANDS.try} />
             <Command line={COMMANDS.add} />
           </Step>
-          <Step id="push" say={<>
-            <p>Pushing uploads the package to a container registry, under the version number in your file. Make the package public there, so companies can download it without signing in.</p>
+          <Step id="publish" say={<>
+            <p>Commit this file to your repository on GitHub. When you push a version tag, <Out to={LINKS.action}>our action</Out> checks the integration and publishes it in your account. If something is wrong, the Actions tab of your repository shows what to fix.</p>
+            <ul>
+              <li>The tag and the <InlineCode>version</InlineCode> in <InlineCode>module.yaml</InlineCode> have to match.</li>
+              <li>If <InlineCode>module.yaml</InlineCode> is in a folder, add <InlineCode>with:</InlineCode> and <InlineCode>folder: integrations/translate</InlineCode> to the last step.</li>
+              <li>If your module has a program, build <InlineCode>module.wasm</InlineCode> in a step before the last one.</li>
+            </ul>
             <p>You can't change a version once it's published. If you need to fix something, publish a new version.</p>
           </>}>
-            <Command line={COMMANDS.push} />
+            <Code whole code={workflow} language="yaml" filename=".github/workflows/publish.yml" />
+            <Command line={COMMANDS.tag} />
           </Step>
           <Step id="list" say={<>
-            <p>Send the form with your package's address. Send it once for each integration, and read <Out to={LINKS.rules}>the rules</Out> first.</p>
+            <p>Send the form with the name of your repository. Send it once for each integration, and read <Out to={LINKS.rules}>the rules</Out> first.</p>
             <p>An automatic check reads the package the way Crewlet does and answers on GitHub within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it.</p>
             <p>After that, new versions are found by themselves within an hour. It's still yours to maintain.</p>
           </>}>

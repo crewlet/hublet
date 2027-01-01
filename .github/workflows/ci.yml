@@ -72,10 +72,30 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/site
 
+  # The action that authors run from main, on the website's own example. It only checks, and publishes nothing.
+  publish-action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir acme_translate
+          cp LICENSE site/src/pages/publish/samples/module.yaml acme_translate/
+          echo '# Acme Translate' > acme_translate/README.md
+          echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>' > acme_translate/logo.svg
+      - uses: ./.github/actions/publish
+        with:
+          folder: acme_translate
+          check: true
+
   # The one name the rule on main asks for.
   checked:
     if: always()
-    needs: [sign-off, listings, site]
+    needs: [sign-off, listings, site, publish-action]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

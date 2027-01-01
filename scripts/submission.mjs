@@ -9,7 +9,7 @@ import { readForm } from './lib/form.mjs';
 import { answer, call, here, propose, pullFrom, putFile, quoted } from './lib/github.mjs';
 import { fileOf, NAME, newListing, parseListing, problemsOf, ROOT } from './lib/listing.mjs';
 import { hostsOf, logoProblem, readPackage } from './lib/package.mjs';
-import { open, ownerOf } from './lib/registry.mjs';
+import { isPackage, NotPublic, open, ownerOf, packageOf } from './lib/registry.mjs';
 
 const [, , half, file] = process.argv, issue = Number(process.env.ISSUE_NUMBER);
 
@@ -27,30 +27,31 @@ const senderOf = async (owner, login) => {
 const read = async () => {
   const form = readForm(process.env.ISSUE_BODY);
   if (form.problems) throw new Fixable(form.problems.join('\n- '));
-  const publisher = ownerOf(form.package);
   const repository = await call('GET', `/repos/${form.repository}`, undefined, { missing: null });
   if (!repository || repository.private) throw new Fixable(`There is no public repository at \`${form.repository}\`.`);
-  if (repository.owner.login.toLowerCase() !== publisher) throw new Fixable(`The package belongs to \`${publisher}\` and the repository to \`${repository.owner.login}\`. Both have to be in the same GitHub account.`);
+  const address = packageOf(repository.full_name, form.folder), publisher = ownerOf(address);
+  if (!isPackage(address)) throw new Fixable(`GitHub can't keep a package at \`${address}\`. Name the ${form.folder ? 'folder' : 'repository'} with letters, digits and single hyphens.`);
   let registry, version, digest, held;
   try {
-    registry = await open(form.package);
+    registry = await open(address);
     version = (await registry.versions()).at(-1);
-    if (!version) throw new Fixable(`\`${form.package}\` has no finished version. A version is three numbers, such as \`1.0.0\`.`);
+    if (!version) throw new Fixable(`\`${address}\` has no finished version. A version is three numbers, such as \`1.0.0\`.`);
     digest = await registry.digest(version);
     held = readPackage(await registry.file(digest));
   } catch (error) {
     if (error instanceof Fixable) throw error;
-    throw new Fixable(`The package at \`${form.package}\` can't be read. Check that it's public and was published with \`crewlet module push\`.`, error.message);
+    if (error instanceof NotPublic) throw new Fixable(`There is no public package at \`${address}\`. [Publish it](https://hub.crewlet.com/publish#publish) from this repository first. If you did, check the folder in the form, and that the package is public.`);
+    throw new Fixable(`The package at \`${address}\` can't be read. [Publish it](https://hub.crewlet.com/publish#publish) again, as a new version.`, error.message);
   }
   const { definition: said, products } = held, name = said?.name;
   if (!NAME.test(name ?? '')) throw new Fixable("The name in `module.yaml` has to be small letters, digits and single underscores, and 40 characters at most.");
   const logo = logoProblem(held.logo);
   if (logo) throw new Fixable(logo);
-  const listing = { package: form.package, repository: repository.full_name, folder: form.folder, ids: { owner: repository.owner.id, repository: repository.id }, versions: { [version]: { published: new Date().toISOString().slice(0, 10), digest } } };
+  const listing = { package: address, repository: repository.full_name, folder: form.folder, ids: { owner: repository.owner.id, repository: repository.id }, versions: { [version]: { published: new Date().toISOString().slice(0, 10), digest } } };
   const at = fileOf(publisher, name), wrong = problemsOf(at, JSON.parse(JSON.stringify(listing)));
   if (wrong.length) throw new Fixable(wrong.join('\n- '));
   if (fs.existsSync(path.join(ROOT, at))) throw new Fixable(`\`${publisher}/${name}\` is listed already. New versions are found by themselves, so there is nothing to send.`);
-  const problem = engineProblem(publisher, [{ name, package: form.package, versions: listing.versions }]);
+  const problem = engineProblem(publisher, [{ name, package: address, versions: listing.versions }]);
   if (problem) throw new Fixable("Crewlet can't use this package yet. Fix what it says below and publish a new version, then edit this issue to start the check again.", problem);
   const tools = [said, ...Object.values(products)].flatMap((part) => Object.entries(part.tools ?? {}).map(([tool, it]) => `  ${tool}: ${line(it?.about, 160)}`));
   return { publisher, name, listing, sender: await senderOf(repository.owner, process.env.ISSUE_AUTHOR), about: [`Title: ${line(said.title)}`, `Summary: ${line(said.summary)}`, `Category: ${line(said.category)}`, `License: ${line(held.licence)}`, 'Connects to:', ...hostsOf(held).map((host) => `  ${line(host)}`), ...(tools.length ? ['Tools:', ...tools] : [])].join('\n') };

@@ -3,7 +3,7 @@ import { Outline, scrollToHeading, useActiveHeading } from '@crewlethq/ui/Outlin
 import { useLocation } from '../../app/router';
 
 /** The parts of the page in their order, by the id each one has on it. All but the last are steps, and numbered. */
-const PARTS = { write: 'Write the file', fill: 'Add the other files', pack: 'Pack it', try: 'Try it', push: 'Push it', list: 'List it', program: 'Add a program' };
+const PARTS = { write: 'Write the file', fill: 'Add the other files', pack: 'Pack it', try: 'Try it', publish: 'Publish it', list: 'List it', program: 'Add a program' };
 type Part = keyof typeof PARTS;
 const IDS = Object.keys(PARTS) as Part[];
 const numberOf = (id: Part): number | undefined => (id === 'program' ? undefined : IDS.indexOf(id) + 1);
