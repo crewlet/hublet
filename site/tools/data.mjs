@@ -15,7 +15,7 @@ const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 /** A package by its digest, which never changes what it names: read once, then from the disk. */
 const packageOf = async (address, digest) => {
   const kept = path.join(CACHE, `${digest.slice('sha256:'.length)}.json`);
-  if (fs.existsSync(kept)) return JSON.parse(fs.readFileSync(kept, 'utf8'));
+  try { return JSON.parse(fs.readFileSync(kept, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const held = readPackage(await (await open(address)).file(digest));
   fs.mkdirSync(CACHE, { recursive: true });
   fs.writeFileSync(kept, JSON.stringify(held));
