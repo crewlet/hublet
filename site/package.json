@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@crewlethq/icons": "0.226.1",
-    "@crewlethq/tokens": "0.226.1",
-    "@crewlethq/ui": "0.226.1",
+    "@crewlethq/icons": "0.229.0",
+    "@crewlethq/tokens": "0.229.0",
+    "@crewlethq/ui": "0.229.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
