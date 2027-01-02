@@ -106,7 +106,7 @@ A published version can't change. To fix something in it, raise `version` in `mo
 
 ## After it's listed
 
-- **New versions:** push a new tag. We look for new versions every hour, so you don't have to send anything.
+- **New versions:** push a new tag. We look for new versions all day and add them automatically, usually within a few hours, so you don't have to send anything. If yours isn't on the Hub after a day, [tell us](https://github.com/crewlet/hublet/issues/new?template=report.yml).
 - **Title, logo and text:** they come from your integration. To change them, publish a new version.
 - **If you rename the repository or move the folder:** [tell us](https://github.com/crewlet/hublet/issues/new?template=report.yml). The next version gets another address, and we only look at the old one.
 - **If you stop looking after it:** [tell us](https://github.com/crewlet/hublet/issues/new?template=report.yml), so its page can say so or go away.

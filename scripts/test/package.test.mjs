@@ -3,7 +3,6 @@ import { gzipSync } from 'node:zlib';
 import test from 'node:test';
 import { hostsOf, logoProblem, readPackage, unpack } from '../lib/package.mjs';
 import { byVersion, isPackage } from '../lib/registry.mjs';
-import { differences } from '../new-versions.mjs';
 
 const tar = (files) => gzipSync(Buffer.concat([...Object.entries(files).flatMap(([name, text]) => {
   const head = Buffer.alloc(512), body = Buffer.from(text);
@@ -34,14 +33,13 @@ test('refuses logos that could do more', () => {
   for (const svg of ['', '<svg><script>1</script></svg>', '<svg onload="x()"></svg>', '<svg><path/onclick=x></svg>', '<svg><foreignObject/></svg>', '<svg><image href="https://evil.example/x.png"/></svg>', '<svg><a xlink:href="javascript:x()"/></svg>', '<svg><image href="data:image/svg+xml;base64,AAAA"/></svg>', '<svg><path style="fill:url(//evil.example)"/></svg>', '<svg><style>@import "x"</style></svg>', '<!DOCTYPE svg [<!ENTITY a "b">]><svg/>']) assert.ok(logoProblem(svg), svg);
 });
 
+test('a logo made to take for ever is refused at once', () => {
+  for (const svg of [`<svg>url(${' '.repeat(250_000)}`, `<svg>${'url('.repeat(60_000)}`, `<svg><path fill="url( '//evil.example"/></svg>`]) { const from = performance.now(); assert.ok(logoProblem(svg)); assert.ok(performance.now() - from < 1000); }
+});
+test('a file larger than the engine takes is refused before it is read', () => assert.throws(() => unpack(tar({ 'module.yaml': 'x'.repeat(513 * 1024) })), /512 KiB/));
+
 test('knows addresses on ghcr.io', () => {
   for (const ok of ['ghcr.io/acme/crewlet-translate', 'ghcr.io/crewlet/integrations/google_cloud']) assert.ok(isPackage(ok), ok);
   for (const no of ['ghcr.io/acme', 'ghcr.io/acme/', 'ghcr.io/Acme/x', 'ghcr.io/acme/x:1.0.0', 'ghcr.io/acme/../x', 'ghcr.io/acme/x y', 'https://ghcr.io/acme/x', undefined, 4]) assert.ok(!isPackage(no), String(no));
 });
 test('orders versions by their numbers', () => assert.deepEqual(['0.10.0', '0.9.1', '1.0.0', '0.9.0'].sort(byVersion), ['0.9.0', '0.9.1', '0.10.0', '1.0.0']));
-
-test('says what a company would want to know of a new version', () => {
-  const held = (over = {}, logo = SVG) => ({ definition: { title: 'Acme', summary: 's', category: 'other', hosts: ['a.example'], ...over }, products: {}, logo });
-  assert.deepEqual(differences(held(), held()), []);
-  assert.deepEqual(differences(held(), held({ title: 'Slack', hosts: ['b.example'] }, `${SVG} `)), ['title: Acme -> Slack', 'logo: changed', 'new host: b.example', 'host gone: a.example']);
-});

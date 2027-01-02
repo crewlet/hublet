@@ -85,7 +85,7 @@ export function Publish() {
           <Step id="list" say={<>
             <p>Send the form with the name of your repository. Send it once for each integration, and read <Out to={LINKS.rules}>the rules</Out> first.</p>
             <p>An automatic check reads the package the way Crewlet does and answers on GitHub within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it.</p>
-            <p>After that, new versions are found by themselves within an hour. It's still yours to maintain.</p>
+            <p>After that, new versions are added automatically, usually within a few hours. It's still yours to maintain.</p>
           </>}>
             <div><Go to={LINKS.form}>Open the form</Go></div>
           </Step>

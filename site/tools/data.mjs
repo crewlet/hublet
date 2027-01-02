@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { files, partsOf, publisherOf, readListing, ROOT, versionsOf } from '../../scripts/lib/listing.mjs';
 import { logoProblem, readPackage } from '../../scripts/lib/package.mjs';
-import { open } from '../../scripts/lib/registry.mjs';
+import { NotPublic, open } from '../../scripts/lib/registry.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..'), CACHE = path.join(ROOT, '.cache/packages'), LOGOS = path.join(SITE, 'public/logos');
 const AT_ONCE = 6;
@@ -55,7 +55,7 @@ const tools = (all) => Object.entries(all ?? {}).map(([name, x]) => ({ name, abo
 const access = (a) => (a ? { by: a.levels === 'program' ? 'vendor' : a.permissions ? 'permissions' : a.levels ? 'levels' : 'app', levels: Array.isArray(a.levels) ? a.levels.map((l) => ({ label: l.label, note: l.note, administers: !!l.administers || undefined })) : [], permissions: Object.entries(a.permissions ?? {}).map(([key, p]) => ({ label: p.label ?? key, only: p.only })), scope: a.scope ? { label: a.scope.label, one: a.scope.one, empty: a.scope.empty } : undefined } : undefined);
 
 /** Pictures and badges in a README are files elsewhere, which the site doesn't load. */
-const PICTURE = /\[!\[[^\]\n]*\]\([^)\n]*\)\]\([^)\n]*\)|!\[[^\]\n]*\]\([^)\n]*\)/g;
+const PICTURE = /\[!\[[^\]\n]{0,500}\]\([^)\n]{0,2000}\)\]\([^)\n]{0,2000}\)|!\[[^\]\n]{0,500}\]\([^)\n]{0,2000}\)/g;
 
 /** A logo as a file of its own, named after what is in it. */
 const logoOf = (svg, id) => {
@@ -72,7 +72,7 @@ const read = async (file) => {
   const m = held.definition, readme = (crewlet ? guideOf(key, held.readme) : held.readme).replace(PICTURE, ''), title = /^# +(.+)$/m;
   const module = {
     id: `${publisher}/${key}`, name: key, title: m.title, version, publisher, source: listing.package, repository: listing.repository, folder: listing.folder, licence: held.licence || '-', readme,
-    untried: /^[>\s*]*(Nobody has tried .*)$/m.exec(readme)?.[1].replace(/\*\*/g, '').replace(/ If something works.*$/, '').trim(),
+    untried: /^[> \t*]*(Nobody has tried .*)$/m.exec(readme)?.[1].replace(/\*\*/g, '').replace(/ If something works.*$/, '').trim(),
     versions: order.map((v) => ({ version: v, published: listing.versions[v].published, digest: listing.versions[v].digest, changes: listing.versions[v].changes ?? [] })),
   };
   const appFrom = (name, d, base) => {
@@ -92,10 +92,22 @@ const read = async (file) => {
 
 fs.rmSync(LOGOS, { recursive: true, force: true });
 fs.mkdirSync(LOGOS, { recursive: true });
-const waiting = files().map((file, i) => [i, file]), read_ = [];
-await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (let next = waiting.shift(); next; next = waiting.shift()) read_[next[0]] = await read(next[1]); }));
+const waiting = files().map((file, i) => [i, file]), read_ = [], gone = [];
+/** One whose package is gone is left out. It is asked for twice, since a registry can refuse for a moment. */
+const readOrGone = async (file, left = 1) => {
+  try { return await read(file); } catch (error) {
+    if (!(error instanceof NotPublic)) throw error;
+    if (!left) { gone.push(file); return undefined; }
+    await new Promise((done) => setTimeout(done, 5000));
+    return readOrGone(file, left - 1);
+  }
+};
+await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (let next = waiting.shift(); next; next = waiting.shift()) read_[next[0]] = await readOrGone(next[1]); }));
+// Nobody can install it, and an author's clean-up may not stop the website for everyone else. Ours, or many at once, is a registry that refuses.
+if (gone.some((file) => partsOf(file).publisher === 'crewlet') || new Set(gone.map((file) => partsOf(file).publisher)).size > Math.max(2, files().length / 20)) throw new Error(`These packages can't be downloaded: ${gone.join(', ')}`);
+for (const file of gone) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}${file}: its package can't be downloaded anymore, so the website leaves it out.`);
 
-const modules = read_.map((it) => it.module), apps = read_.flatMap((it) => it.apps), ids = new Set();
+const modules = read_.filter(Boolean).map((it) => it.module), apps = read_.filter(Boolean).flatMap((it) => it.apps), ids = new Set();
 for (const { id } of apps) { if (ids.has(id)) throw new Error(`Two integrations have the address /${id}.`); ids.add(id); }
 const LABEL = { chat: 'Chat', work: 'Work', docs: 'Docs', code: 'Code', alerts: 'Alerts', cloud: 'Cloud', mobile: 'Mobile', advertising: 'Advertising', analytics: 'Analytics', design: 'Design', support: 'Support', sales: 'Sales', payments: 'Payments', ad_revenue: 'Ad revenue', other: 'Other' };
 const inUse = new Set(apps.map((a) => a.category));

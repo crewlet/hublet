@@ -12,4 +12,4 @@ For the engine itself, use [its own form](https://github.com/crewlet/crewlet/sec
 
 ## What listing means
 
-A listed package was read by the engine's own check, and one of us looked at it once. We don't review its code. An engine shows what an integration asks for before a company installs it.
+Every listed version was read by the engine's own check. One of us looked at the integration once, before its first version was listed. We don't review its code, and nobody looks at new versions. An engine shows what an integration asks for before a company installs it.

@@ -21,8 +21,12 @@ const link = (to: string, body: ReactNode, key: number, resolve?: Resolve): Reac
 /** Up to this many characters a name in code is never broken over two lines. */
 const WHOLE = 28;
 
+/** The kit's reader takes ever longer over long runs of marks. Nobody writes such a text to be read, so it is shown as it is. */
+const isReadable = (text: string): boolean => text.length <= 4000 && text.split('![').length <= 20;
+
 /** One run of text with its bold, code and links. The data's own short texts (a hint, a step) are such a run. */
 export function Inline({ text, resolve }: { text: string; resolve?: Resolve }): ReactNode {
+  if (!isReadable(text)) return text;
   const out: ReactNode[] = [];
   let at = 0, key = 0;
   for (const m of markdownInline(text)) {
