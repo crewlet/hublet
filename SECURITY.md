@@ -5,6 +5,7 @@ Report a vulnerability privately, through this repository's [private form](https
 That holds for:
 
 - **A listed integration** that does harm, or that could be made to.
+- **The SDK**, in `sdk/`.
 - **The way onto the Hub**: a package that gets past the checks, or makes a workflow do something it shouldn't.
 - **The website**, hub.crewlet.com.
 

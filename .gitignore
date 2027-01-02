@@ -9,3 +9,6 @@ site/.vite
 site/src/data/hub.json
 site/src/data/readme
 site/public/logos
+# What a module is built and packed to
+*.wasm
+*.tar.gz

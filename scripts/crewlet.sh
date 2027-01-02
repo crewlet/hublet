@@ -1,5 +1,6 @@
 #!/bin/sh
-# The engine's `crewlet` command in a container that can read this folder and change nothing.
+# The engine's `crewlet` command in a container that can read this folder and change nothing in it. CREWLET_OUT names a
+# folder in here that it works in instead, and may write to.
 #
 # It comes from the engine's main branch and isn't pinned: the package format still moves with it, and no release
 # has this command yet. CREWLET_PULL=missing keeps the image that is already here. Whoever publishes signs in with
@@ -9,4 +10,4 @@
 exec docker run --rm --pull="${CREWLET_PULL:-always}" --user "$(id -u):$(id -g)" \
   --cap-drop=ALL --security-opt=no-new-privileges --read-only --volume /tmp \
   --env CREWLET_REGISTRY_USER --env CREWLET_REGISTRY_TOKEN --env CREWLET_CATALOG_SIGNING_KEY \
-  --volume "$PWD:$PWD:ro" --workdir "$PWD" ghcr.io/crewlet/crewlet:main "$@"
+  --volume "$PWD:$PWD:ro" ${CREWLET_OUT:+--volume "$PWD/$CREWLET_OUT:$PWD/$CREWLET_OUT"} --workdir "$PWD${CREWLET_OUT:+/$CREWLET_OUT}" ghcr.io/crewlet/crewlet:main "$@"
