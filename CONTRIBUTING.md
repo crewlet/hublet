@@ -28,11 +28,9 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
 | A listing changes on `main` | `store` reads every listed version, then signs the list and publishes it | Nobody |
 
-Crewlet's engine doesn't read this list yet. It offers what is in [crewlet/integrations](https://github.com/crewlet/integrations/tree/main/store). You can install everything else by its address.
+Crewlet reads the signed list from `ghcr.io/crewlet/hublet/store`, about once an hour, and offers what's on it in its dashboard. The key that signs it is in the environment `store`, which only `main` can use.
 
-The signed list is at `ghcr.io/crewlet/hublet/store`. The key that signs it is in the environment `store`, which only `main` can use.
-
-If a listed version can't be downloaded anymore, no new list comes out until you take that version off. The list that's out stays.
+If a listed version can't be downloaded anymore, no new list comes out until you take that version off. Crewlet keeps the list it has.
 
 Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged. The engine's own checks (`make listed-modules` in [crewlet/crewlet](https://github.com/crewlet/crewlet)) run `scripts/store.mjs` from `main` too.
 

@@ -8,11 +8,11 @@ import './install.css';
 const WAY = ['Company', 'Integrations', 'Add integration', 'Add one from an address or a file'];
 
 /**
- * The page's one main thing: the package's address with the page's one filled button, then the two ways to use it. An engine knows only
- * Crewlet's own packages by their names, and only the newest version of each, so everything else is installed by its address.
+ * The page's one main thing: the package's address with the page's one filled button, then the two ways to use it. Crewlet knows
+ * the newest version of each package by its name, so an older one is installed by its address.
  */
 export function InstallBox({ module, version }: { module: Module; version: string }) {
-  const address = addressOf(module, version), command = `crewlet module add ${version === module.version && module.publisher === 'crewlet' ? module.name : address}`;
+  const address = addressOf(module, version), command = `crewlet module add ${version === module.version ? module.name : address}`;
   return (
     <section className="ib" id="install" aria-labelledby="ib-title">
       <h2 id="ib-title" className="t-sub">Install</h2>
