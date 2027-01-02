@@ -8,5 +8,5 @@
 # /tmp is a volume of the container's own, gone when it ends: it holds every program compiled, too much for memory.
 exec docker run --rm --pull="${CREWLET_PULL:-always}" --user "$(id -u):$(id -g)" \
   --cap-drop=ALL --security-opt=no-new-privileges --read-only --volume /tmp \
-  --env CREWLET_REGISTRY_USER --env CREWLET_REGISTRY_TOKEN --env CREWLET_STORE_SIGNING_KEY \
+  --env CREWLET_REGISTRY_USER --env CREWLET_REGISTRY_TOKEN --env CREWLET_CATALOG_SIGNING_KEY \
   --volume "$PWD:$PWD:ro" --workdir "$PWD" ghcr.io/crewlet/crewlet:main "$@"

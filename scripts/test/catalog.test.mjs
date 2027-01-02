@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { files, parseListing, partsOf, publisherOf, readListing, ROOT, takenBy } from '../lib/listing.mjs';
-import { writeStore } from '../lib/store.mjs';
+import { writeCatalog } from '../lib/catalog.mjs';
 
 const empty = (t) => { const at = fs.mkdtempSync(path.join(os.tmpdir(), 'hublet-')); t.after(() => fs.rmSync(at, { recursive: true })); return at; };
 const DIGEST = `sha256:${'a'.repeat(64)}`;
@@ -24,14 +24,14 @@ test('everything listed reaches the folder that Crewlet reads, and nothing else'
 // Crewlet refuses a key it doesn't know, and reads a day only where it isn't in quotes.
 test('a file holds what Crewlet reads, in the way it reads it', (t) => {
   const at = empty(t);
-  writeStore(at, [{ name: 'acme_translate', publisher: 'null', package: 'ghcr.io/null/translate', versions: { '1.0.0': { published: '2027-01-12', digest: DIGEST, changes: ['First'] } } }]);
+  writeCatalog(at, [{ name: 'acme_translate', publisher: 'null', package: 'ghcr.io/null/translate', versions: { '1.0.0': { published: '2027-01-12', digest: DIGEST, changes: ['First'] } } }]);
   assert.equal(fs.readFileSync(path.join(at, 'acme_translate.yaml'), 'utf8'), `publisher: "null"\nsource: ghcr.io/null/translate\nversions:\n  1.0.0:\n    published: 2027-01-12\n    digest: ${DIGEST}\n`);
 });
 
 test('two packages of one name, or a folder with something in it, are refused', (t) => {
   const at = empty(t), one = { name: 'translate', publisher: 'Acme', package: 'ghcr.io/acme/translate', versions: {} };
-  assert.throws(() => writeStore(at, [one, { ...one, publisher: 'Other' }]), /EEXIST/);
-  assert.throws(() => writeStore(at, [one]), /isn't empty/);
+  assert.throws(() => writeCatalog(at, [one, { ...one, publisher: 'Other' }]), /EEXIST/);
+  assert.throws(() => writeCatalog(at, [one]), /isn't empty/);
 });
 
 test('a name belongs to the first listing that has it', () => {
