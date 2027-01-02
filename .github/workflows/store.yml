@@ -1,8 +1,9 @@
 name: store
 
 # Makes the list of everything that main lists, signs it, and publishes it at ghcr.io/crewlet/hublet/store, where
-# Crewlet reads it. A package is other people's code, so the job that opens packages has no key and can change nothing,
-# and the job that has the key opens no package.
+# Crewlet reads it. What the list doesn't hold itself, such as an integration's README and logo, goes up beside it, and
+# the list has the digest of each such file. A package is other people's code, so the job that opens packages has no key
+# and can change nothing, and the job that has the key opens no package.
 on:
   push:
     branches: [main]
