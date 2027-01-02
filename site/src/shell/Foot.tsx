@@ -1,6 +1,6 @@
 import { LINKS } from '../data/links';
 
-const OUT = [['Crewlet', LINKS.crewlet], ['Docs', LINKS.docs], ['GitHub', LINKS.github], ['Security', LINKS.security], ['Rules', LINKS.rules], ['License', LINKS.licence]] as const;
+const OUT = [['Crewlet', LINKS.crewlet], ['Docs', LINKS.docs], ['GitHub', LINKS.github], ['Security', LINKS.security], ['License', LINKS.licence]] as const;
 
 /** The foot of every page: where Crewlet's other places are, and whose site this is. */
 export function Foot() {

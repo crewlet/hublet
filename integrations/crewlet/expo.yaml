@@ -1,7 +1,6 @@
 package: ghcr.io/crewlet/integrations/expo
 repository: crewlet/integrations
 folder: modules/expo
-ids: { owner: 264695580, repository: 1512984380 }
 versions:
   0.2.0:
     published: 2026-12-27

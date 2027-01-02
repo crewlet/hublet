@@ -10,8 +10,6 @@ export const LINKS = {
   overview: `${DOCS}/concepts/overview/`,
   engine: `${GITHUB}/crewlet/crewlet`,
   github: HUB,
-  form: `${HUB}/issues/new?template=integration.yml`,
-  rules: `${HUB}/blob/main/RULES.md`,
   action: `${HUB}/tree/main/.github/actions/publish`,
   security: `${HUB}/blob/main/SECURITY.md`,
   licence: `${HUB}/blob/main/LICENSE`,

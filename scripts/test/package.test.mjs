@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import test from 'node:test';
-import { hostsOf, logoProblem, readPackage, unpack } from '../lib/package.mjs';
+import { logoProblem, readPackage, unpack } from '../lib/package.mjs';
 import { byVersion, isPackage } from '../lib/registry.mjs';
 
 const tar = (files) => gzipSync(Buffer.concat([...Object.entries(files).flatMap(([name, text]) => {
@@ -15,7 +15,7 @@ test('reads a package', () => {
   const held = readPackage(tar({ 'module.yaml': 'name: acme\ntitle: Acme\nhosts: [b.example, a.example]\n', 'README.md': '# Acme', LICENSE: 'MIT License\n\nmore', 'logo.svg': SVG, 'module.wasm': '\0asm', 'products/one.yaml': 'title: One\nhosts: c.example\n' }));
   assert.equal(held.definition.title, 'Acme');
   assert.equal(held.licence, 'MIT License');
-  assert.deepEqual(hostsOf(held), ['a.example', 'b.example', 'c.example']);
+  assert.equal(held.products.one.title, 'One');
 });
 
 test('leaves every file but the ones it knows', () => assert.deepEqual([...unpack(tar({ 'module.yaml': 'name: a', '../escape': 'x', 'products/../../x.yaml': 'x', 'module.wasm': 'x' })).keys()], ['module.yaml']));

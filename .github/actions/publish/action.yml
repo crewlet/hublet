@@ -1,5 +1,5 @@
 name: publish an integration
-description: Packs the integration in this repository and publishes it as a package of the same GitHub account, ready for the Crewlet Hub.
+description: Packs the integration in this repository and publishes it as a package of the same GitHub account.
 # An action and not a whole workflow, so an integration with a program can build it in a step before this one.
 inputs:
   folder:

@@ -1,4 +1,4 @@
-// The files under integrations/, one for each package: where they are, what may be in them, and how a version is added.
+// The files under integrations/, one for each package: where they are, and what may be in them.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseDocument } from 'yaml';
@@ -15,12 +15,10 @@ const IN_REPOSITORY = /^(?=.{1,200}$)(?!\.)[A-Za-z0-9._-]+(\/(?!\.)[A-Za-z0-9._-
 const TAKEN = new Set(['assets', 'browse', 'logos', 'publish']);
 
 const isDay = (day) => /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
-const isNumber = (value) => Number.isSafeInteger(value) && value > 0;
 const isLine = (text) => typeof text === 'string' && text.trim() !== '' && text.length <= 300 && !/[\r\n]/.test(text);
 
-export const isRepository = (value) => typeof value === 'string' && REPOSITORY.test(value);
-export const isFolder = (value) => typeof value === 'string' && IN_REPOSITORY.test(value);
-export const fileOf = (publisher, name) => `${FOLDER}/${publisher}/${name}.yaml`;
+const isRepository = (value) => typeof value === 'string' && REPOSITORY.test(value);
+const isFolder = (value) => typeof value === 'string' && IN_REPOSITORY.test(value);
 /** The account and the package's name that a listing's path holds. */
 export const partsOf = (file) => { const [, publisher, last] = file.split('/'); return { publisher, name: last.replace(/\.yaml$/, '') }; };
 /** Who makes it, as people read it: the account as it is written on GitHub. */
@@ -36,12 +34,11 @@ export const problemsOf = (file, listing) => {
   const only = (value, keys, where) => { for (const key of Object.keys(value)) say(keys.includes(key), `${where}: nothing reads "${key}".`); };
   if (more.length || !last?.endsWith('.yaml') || !ACCOUNT.test(publisher ?? '') || !NAME.test(name)) return [`${file} has to be ${FOLDER}/<GitHub account>/<name>.yaml, in small letters.`];
   if (!listing || typeof listing !== 'object' || Array.isArray(listing)) return [`${file} is empty.`];
-  only(listing, ['package', 'repository', 'folder', 'ids', 'versions', 'blocked'], file);
+  only(listing, ['package', 'repository', 'folder', 'versions'], file);
   say(!TAKEN.has(publisher), `The website uses the address /${publisher} itself, so an account of that name can't be listed.`);
   say(isPackage(listing.package), `package has to be an address on ghcr.io without a version, such as ghcr.io/acme/crewlet-translate.`);
   say(isRepository(listing.repository), `repository has to be <account>/<repository> on GitHub.`);
   say(listing.folder === undefined || isFolder(listing.folder), `folder has to be a path inside the repository.`);
-  say(isNumber(listing.ids?.owner) && isNumber(listing.ids?.repository), `ids needs GitHub's numbers for the owner and the repository.`);
   if (isPackage(listing.package)) say(ownerOf(listing.package) === publisher, `The package belongs to ${ownerOf(listing.package)}, so its file has to be in ${FOLDER}/${ownerOf(listing.package)}/.`);
   if (isRepository(listing.repository)) say(listing.repository.split('/')[0].toLowerCase() === publisher, `The repository has to belong to ${publisher}, like the package.`);
   const versions = Object.entries(listing.versions ?? {});
@@ -53,12 +50,6 @@ export const problemsOf = (file, listing) => {
     say(isDay(it.published), `${version}: published has to be a day, such as 2026-12-30.`);
     say(DIGEST.test(it.digest), `${version}: digest has to be the sha256 that was printed when it was published.`);
     say(it.changes === undefined || (Array.isArray(it.changes) && it.changes.length > 0 && it.changes.every(isLine)), `${version}: changes has to be a list of short lines.`);
-  }
-  const blocked = listing.blocked ?? {};
-  say(typeof blocked === 'object' && !Array.isArray(blocked), `blocked has to name versions, each with the reason.`);
-  for (const [version, why] of Object.entries(blocked)) {
-    say(VERSION.test(version) && isLine(why), `blocked: ${version} has to be a version with the reason as one short line.`);
-    say(!Object.hasOwn(listing.versions ?? {}, version), `${version} is listed and blocked. Take it out of versions.`);
   }
   return wrong;
 };
@@ -77,22 +68,3 @@ export const files = (root = ROOT) => fs.readdirSync(path.join(root, FOLDER), { 
   .filter((entry) => entry.isFile() && entry.name !== '.DS_Store').map((entry) => path.relative(root, path.join(entry.parentPath, entry.name))).sort();
 
 export const readListing = (file, root = ROOT) => parseListing(fs.readFileSync(path.join(root, file), 'utf8'));
-
-const OPTIONS = { lineWidth: 0, flowCollectionPadding: true };
-const entry = (document, { published, digest }) => document.createNode({ published, digest });
-
-/** A new listing's text. */
-export const newListing = ({ package: address, repository, folder, ids, versions }) => {
-  const document = parseDocument('{}');
-  document.contents = document.createNode({ package: address, repository, ...(folder && { folder }), ids, versions: {} });
-  document.get('ids').flow = true;
-  for (const [version, it] of Object.entries(versions)) document.setIn(['versions', version], entry(document, it));
-  return document.toString(OPTIONS);
-};
-
-/** The same text with more versions at its end. What a person wrote in it stays. */
-export const withVersions = (text, versions) => {
-  const document = parseDocument(text);
-  for (const [version, it] of Object.entries(versions)) if (!document.hasIn(['versions', version])) document.setIn(['versions', version], entry(document, it));
-  return document.toString(OPTIONS);
-};

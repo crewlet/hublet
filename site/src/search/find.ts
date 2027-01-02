@@ -13,7 +13,7 @@ const tools: Hit[] = apps.flatMap((app) => app.tools.map((t) => ({ id: `tool:${a
 
 const hub: Hit[] = [
   { id: 'hub:browse', label: 'All integrations', hint: 'Search and filter the full list', to: '/browse', words: 'all integrations browse category filters' },
-  { id: 'hub:publish', label: 'Publish an integration', hint: 'Build your own and list it here', to: '/publish', words: 'publish an integration module.yaml sdk' },
+  { id: 'hub:publish', label: 'Publish an integration', hint: 'Build your own and share it', to: '/publish', words: 'publish an integration module.yaml sdk' },
   ...publishers.map((p) => ({ id: `hub:${p.id}`, label: p.name, hint: 'Publisher', to: `/${p.id}`, words: low(p.name, p.id, 'publisher') })),
 ];
 

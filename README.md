@@ -1,14 +1,12 @@
 # Crewlet Hub
 
-Find integrations for your [Crewlet](https://github.com/crewlet/crewlet) agents on **[hub.crewlet.com](https://hub.crewlet.com)**, or publish your own.
+Find integrations for your [Crewlet](https://github.com/crewlet/crewlet) agents on **[hub.crewlet.com](https://hub.crewlet.com)**. Crewlet makes and maintains the ones listed there.
 
-**[Submit your integration](https://github.com/crewlet/hublet/issues/new?template=integration.yml)** · [Publishing guide](https://hub.crewlet.com/publish) · [Rules](RULES.md)
+You can also write your own, publish it from your own repository, and share its address.
 
-Your integration stays in your own GitHub account. This repository only says where it is.
+## Publish your own integration
 
-## Submit your integration
-
-All you need is a GitHub account.
+All you need is a GitHub account. The [publishing guide](https://hub.crewlet.com/publish) explains every step.
 
 ### 1. Write it
 
@@ -74,52 +72,31 @@ GitHub checks your integration and publishes it in your account. If something is
 - **If the repository has several integrations,** give each its own file and its own tags, such as `translate-v*`.
 - **If it has a program,** build `module.wasm` in a step before the last one.
 
-### 3. Send the form
+### 3. Share its address
 
-**[Open the form](https://github.com/crewlet/hublet/issues/new?template=integration.yml)** and fill in your repository, such as `acme/crewlet-translate`. Add the folder if `module.yaml` is in one.
+The address is your repository's name on `ghcr.io`, then the version:
 
-Send it once for each integration, and read the [rules](RULES.md) first.
+```
+ghcr.io/acme/crewlet-translate:1.0.0
+```
 
-If the repository belongs to an organization, [make your membership public](https://docs.github.com/en/account-and-profile/how-tos/organization-membership/publicizing-or-hiding-organization-membership), so we can see that you're part of it.
+If `module.yaml` is in a folder, that folder's name comes after the repository's, as in `ghcr.io/acme/crewlet-tools/translate:1.0.0`. Use small letters, even if your account's name has capitals.
 
-### 4. Wait for the answer
+To install it, open **Integrations › Add integration › Add one from an address or a file** in Crewlet's dashboard, and paste the address. Crewlet shows what the integration asks for first.
 
-1. An automatic check reads your integration and answers in the issue within a few minutes.
-2. If everything is fine, it opens a pull request for you.
-3. One of us compares it with the [rules](RULES.md) and merges it. A few minutes later, your integration is on the Hub. Within about an hour, Crewlet offers it in its dashboard too.
-
-## If the check finds a problem
-
-The answer in the issue says what's wrong. Fix it, then edit the issue, and the check runs again.
-
-| What's wrong | What to do |
-|---|---|
-| There is no public repository | Make the repository public, and check its name in the form |
-| There is no public package | Look at the **Actions** tab to see if [step 2](#2-publish-it) worked, and check the folder in the form. If the package is private, open it on GitHub and choose **Package settings > Change visibility > Public** |
-| There is no finished version | Use three numbers for the version, such as `1.0.0` |
-| The name isn't allowed | Use small letters, digits and single underscores for `name` in `module.yaml`, and 40 characters at most |
-| The name is taken | Choose another `name` in `module.yaml`. Each name can be listed only once |
-| The logo isn't allowed | Remove scripts from `logo.svg`, and anything it loads from elsewhere |
-| Crewlet can't use the package yet | Fix what the answer lists |
+If Crewlet can't find the package, it may be private. Open it on GitHub and choose **Package settings > Change visibility > Public**.
 
 A published version can't change. To fix something in it, raise `version` in `module.yaml` and push a new tag.
-
-## After it's listed
-
-- **New versions:** push a new tag. We look for new versions all day and add them automatically, usually within a few hours, so you don't have to send anything. If yours isn't on the Hub after a day, [tell us](https://github.com/crewlet/hublet/issues/new?template=report.yml).
-- **Title, logo and text:** they come from your integration. To change them, publish a new version.
-- **If you rename the repository or move the folder:** [tell us](https://github.com/crewlet/hublet/issues/new?template=report.yml). The next version gets another address, and we only look at the old one.
-- **If you stop looking after it:** [tell us](https://github.com/crewlet/hublet/issues/new?template=report.yml), so its page can say so or go away.
 
 ## Something else
 
 | You want to | Go to |
 |---|---|
-| Report an integration that breaks the rules | [Report form](https://github.com/crewlet/hublet/issues/new?template=report.yml) |
+| Report an integration on the Hub | [Report form](https://github.com/crewlet/hublet/issues/new?template=report.yml) |
 | Report a vulnerability | [Private form](https://github.com/crewlet/hublet/security/advisories/new) |
 | Get help with a listed integration | Its page on the [Hub](https://hub.crewlet.com/browse), then **Report a problem** |
 | Change the website or the checks | [Contributing](CONTRIBUTING.md) |
 
 ## License
 
-[Elastic License 2.0](LICENSE), like the engine. Each listed integration has a license of its own.
+[Elastic License 2.0](LICENSE), like the engine. Each integration has a license of its own.

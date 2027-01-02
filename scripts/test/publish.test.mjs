@@ -5,7 +5,6 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { files, readListing, ROOT } from '../lib/listing.mjs';
-import { packageOf } from '../lib/registry.mjs';
 
 /** Runs the action's script in a repository with one integration. Docker is a stand-in that only says what it was asked. */
 const publish = (t, { repository = 'Acme/crewlet-Translate', at = '', folder = at, version = '1.2.0', ...env } = {}) => {
@@ -20,10 +19,16 @@ const publish = (t, { repository = 'Acme/crewlet-Translate', at = '', folder = a
 };
 const tag = (name) => ({ GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: name });
 
-for (const [what, at, folder] of [['at the top', '', ''], ['in a folder', 'integrations/Translate', 'integrations/Translate'], ['in a folder written another way', 'integrations/translate', './integrations/translate/']])
-  test(`publishes to where the form looks, ${what}`, (t) => assert.deepEqual(publish(t, { at, folder }), { ok: true, said: `module push . ${packageOf('Acme/crewlet-Translate', at)}` }));
+const TOP = 'ghcr.io/acme/crewlet-translate';
+for (const [what, at, folder, address] of [['at the top', '', '', TOP], ['in a folder', 'integrations/Translate', 'integrations/Translate', `${TOP}/translate`], ['in a folder written another way', 'integrations/translate', './integrations/translate/', `${TOP}/translate`]])
+  test(`publishes to the address its repository gives it, ${what}`, (t) => assert.deepEqual(publish(t, { at, folder }), { ok: true, said: `module push . ${address}` }));
 
-test('our own packages follow the same rule', () => { for (const file of files()) { const { package: address, repository, folder } = readListing(file); assert.equal(packageOf(repository, folder), address); } });
+test('our own packages follow the same rule', () => {
+  for (const file of files()) {
+    const { package: address, repository, folder } = readListing(file);
+    assert.equal(address, `ghcr.io/${[repository, folder && path.basename(folder)].filter(Boolean).join('/')}`.toLowerCase(), file);
+  }
+});
 
 for (const [name, version] of [['v1.2.0', '1.2.0'], ['1.2.0', '1.2.0'], ['translate-v1.2.0', '1.2.0'], ['v1.2.0-rc.1', '1.2.0-rc.1'], ['v1.2.0', '"1.2.0" # the newest']])
   test(`the tag ${name} publishes version ${version}`, (t) => assert.match(publish(t, { version, ...tag(name) }).said, new RegExp(`^module push \\. ghcr\\.io/acme/crewlet-translate:${/[\d.]+(-rc\.1)?/.exec(version)[0].replaceAll('.', '\\.')}$`)));

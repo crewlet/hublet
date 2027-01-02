@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # What .github/actions/publish runs in an author's repository: publishes the integration in $FOLDER.
 #
-# Nobody is asked for the package's address. It follows from the repository and the folder, by the same rule as
-# packageOf in lib/registry.mjs, which is how the form finds the package.
+# Nobody is asked for the package's address. It is the repository's name, then the folder's own name if the integration is
+# in one.
 set -euo pipefail
 
 fail() { echo "::error::$1"; exit 1; }
