@@ -13,6 +13,8 @@ for (const file of pages) {
   if (!/<title>[^<]+<\/title>/.test(html)) wrong('has no title');
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) wrong('needs exactly one h1');
   if (/<!--(head|page)-->/.test(html)) wrong('was not filled in');
+  // Cloudflare hides what looks like an email address, such as the package eas-cli@27.2.0, outside of these two marks.
+  if (!/<body>\s*<!--email_off-->\s*<div id="root">[^]*<\/div>\s*<!--\/email_off-->\s*<\/body>/.test(html)) wrong('lets Cloudflare hide what looks like an email address');
   const ids = new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => plain(m[1])));
   for (const [, found] of html.matchAll(/<a\s[^>]*?href="([^"]*)"/g)) {
     const to = plain(found);
