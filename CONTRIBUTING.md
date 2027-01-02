@@ -30,9 +30,11 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 
 Crewlet reads the signed list from `ghcr.io/crewlet/hublet/store`, about once an hour, and offers what's on it in its dashboard. The key that signs it is in the environment `store`, which only `main` can use.
 
+The list is short: what each integration is called, what it's for, and the version to install. Everything else about an integration is in two files under its own name, such as `ghcr.io/crewlet/hublet/store:slack`. One is its logo. The other has its README, its license, all its versions and what it asks for. Crewlet downloads them when someone looks at that integration. They aren't signed, but the list has their digests, so Crewlet refuses a file that was changed. `store` uploads only the files that changed, and the list last.
+
 `store` opens packages in one job and signs in another. The job with the key opens no package, and signs only the packages, versions and digests that `main` lists. What it can't check are the words: the title, the summary, the category, the logo, the README, the license and what an integration asks for. They're as the other job wrote them, and Crewlet reads them from the package itself before a company installs it.
 
-Versions that are on the published list aren't read again, unless the newest one is gone or was taken off, and an older one takes its place. About once a week, and when you start `store` by hand, everything is read again.
+Versions that `store` has published before aren't read again, unless the newest one is gone or was taken off, and an older one takes its place. About once a week, and when you start `store` by hand, everything is read again.
 
 `new versions` is due every 15 minutes, but GitHub often skips a scheduled run. To start it at once, choose **Run workflow** on its page under **Actions**.
 
