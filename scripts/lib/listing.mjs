@@ -36,7 +36,7 @@ export const problemsOf = (file, listing) => {
   const only = (value, keys, where) => { for (const key of Object.keys(value)) say(keys.includes(key), `${where}: nothing reads "${key}".`); };
   if (more.length || !last?.endsWith('.yaml') || !ACCOUNT.test(publisher ?? '') || !NAME.test(name)) return [`${file} has to be ${FOLDER}/<GitHub account>/<name>.yaml, in small letters.`];
   if (!listing || typeof listing !== 'object' || Array.isArray(listing)) return [`${file} is empty.`];
-  only(listing, ['package', 'repository', 'folder', 'ids', 'versions'], file);
+  only(listing, ['package', 'repository', 'folder', 'ids', 'versions', 'blocked'], file);
   say(!TAKEN.has(publisher), `The website uses the address /${publisher} itself, so an account of that name can't be listed.`);
   say(isPackage(listing.package), `package has to be an address on ghcr.io without a version, such as ghcr.io/acme/crewlet-translate.`);
   say(isRepository(listing.repository), `repository has to be <account>/<repository> on GitHub.`);
@@ -53,6 +53,12 @@ export const problemsOf = (file, listing) => {
     say(isDay(it.published), `${version}: published has to be a day, such as 2026-12-30.`);
     say(DIGEST.test(it.digest), `${version}: digest has to be the sha256 that was printed when it was published.`);
     say(it.changes === undefined || (Array.isArray(it.changes) && it.changes.length > 0 && it.changes.every(isLine)), `${version}: changes has to be a list of short lines.`);
+  }
+  const blocked = listing.blocked ?? {};
+  say(typeof blocked === 'object' && !Array.isArray(blocked), `blocked has to name versions, each with the reason.`);
+  for (const [version, why] of Object.entries(blocked)) {
+    say(VERSION.test(version) && isLine(why), `blocked: ${version} has to be a version with the reason as one short line.`);
+    say(!Object.hasOwn(listing.versions ?? {}, version), `${version} is listed and blocked. Take it out of versions.`);
   }
   return wrong;
 };

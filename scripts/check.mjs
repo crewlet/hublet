@@ -1,5 +1,6 @@
 // Checks the files under integrations/. With `--since <commit>`, only what changed since then, so one new version costs one download.
 import { spawnSync } from 'node:child_process';
+import { message } from './lib/github.mjs';
 import { files, parseListing, partsOf, problemsOf, readListing, takenBy } from './lib/listing.mjs';
 import { engineProblem } from './lib/engine.mjs';
 import { logoProblem, readPackage } from './lib/package.mjs';
@@ -7,7 +8,7 @@ import { open } from './lib/registry.mjs';
 
 const at = process.argv.indexOf('--since'), since = at > 0 ? process.argv[at + 1] : undefined;
 const wrong = [];
-const fail = (file, text) => { wrong.push(text); console.log(process.env.GITHUB_ACTIONS ? `::error file=${file}::${text.replaceAll('%', '%25').replaceAll('\n', '%0A')}` : `${file}: ${text}`); };
+const fail = (file, text) => { wrong.push(text); console.log(process.env.GITHUB_ACTIONS ? `::error file=${file}::${message(text)}` : `${file}: ${text}`); };
 
 /** The listing as it was, or nothing for a new one. */
 const before = (file) => {

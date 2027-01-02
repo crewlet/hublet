@@ -3,6 +3,8 @@ import { gunzipSync } from 'node:zlib';
 import { parse } from 'yaml';
 
 const MAX_UNPACKED = 192 * 1024 * 1024;
+/** The most the engine takes of any of these files. */
+const MAX_TEXT = 512 * 1024;
 const WANTED = /^(module\.yaml|README\.md|LICENSE|logo\.svg|products\/[a-z0-9_]+\.yaml)$/;
 
 /** The text files of a gzipped tar that the Hub reads, by name. The program is skipped. */
@@ -12,6 +14,7 @@ export const unpack = (bytes) => {
     const text = (from, size) => tar.toString('utf8', at + from, at + from + size).replace(/\0.*$/s, '');
     const size = parseInt(text(124, 12).trim() || '0', 8), name = [text(345, 155), text(0, 100)].filter(Boolean).join('/');
     if (!Number.isSafeInteger(size) || size < 0 || at + 512 + size > tar.length) throw new Error('The package file is damaged.');
+    if (WANTED.test(name) && size > MAX_TEXT) throw new Error(`${name} is larger than ${MAX_TEXT / 1024} KiB.`);
     if (WANTED.test(name)) files.set(name, tar.toString('utf8', at + 512, at + 512 + size));
     at += 512 + Math.ceil(size / 512) * 512;
   }
@@ -35,7 +38,7 @@ const INSIDE = /^(#|data:image\/(png|jpeg|webp|gif);base64,)/i;
 export const logoProblem = (svg) => {
   if (!svg) return 'The package has no logo.svg.';
   if (/<\s*(script|foreignObject|iframe)\b/i.test(svg) || /[\s"'/]on[a-z]+\s*=/i.test(svg) || /<!(DOCTYPE|ENTITY)/i.test(svg)) return 'logo.svg may not hold scripts, event handlers, other documents or entities.';
-  const links = [...svg.matchAll(/(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi), ...svg.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"']*))\s*\)/gi)].map(([, a, b, c]) => (a ?? b ?? c ?? '').trim());
+  const links = [...svg.matchAll(/(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi), ...svg.matchAll(/url\(([^)]*)/gi)].map(([, a, b]) => (a ?? b ?? '').trim().replace(/^["']/, '').trim());
   if (links.some((to) => !INSIDE.test(to)) || /@import/i.test(svg)) return 'logo.svg may not link to anything outside itself.';
   return undefined;
 };

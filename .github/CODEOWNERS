@@ -1,3 +1,3 @@
-# Every change needs the yes of a code owner, which the rule on main asks for. A workflow can open a pull
-# request here, and this is what keeps one from approving its own.
+# Every change needs the yes of a code owner, which the rule on main asks for. Only new versions of what is listed
+# come without one, from the `new versions` workflow.
 * @pinotelio

@@ -23,14 +23,18 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 |---|---|---|
 | An author pushes a version tag | [`publish`](.github/actions/publish), an action in their own workflow, checks the integration and publishes it in their account | The author |
 | Someone sends the form | `submission` reads the package, then opens a pull request | One of us |
-| An author publishes a version | `new versions` finds it within an hour and opens a pull request | One of us |
+| An author publishes a version | `new versions` finds it, usually within a few hours, checks it the same way as `ci`, and adds it to `main` | The checks |
 | A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
 | A listing changes on `main` | `store` reads every listed version, then signs the list and publishes it | Nobody |
 
 Crewlet reads the signed list from `ghcr.io/crewlet/hublet/store`, about once an hour, and offers what's on it in its dashboard. The key that signs it is in the environment `store`, which only `main` can use.
 
-If a listed version can't be downloaded anymore, no new list comes out until you take that version off. Crewlet keeps the list it has.
+`new versions` is due every 15 minutes, but GitHub often skips a scheduled run. To start it at once, choose **Run workflow** on its page under **Actions**.
+
+It writes to `main` as a GitHub App. The app is installed only here, can only write contents, and trusts only that workflow on `main`, so it has no key that could be stolen. It adds at most ten versions of an integration in a day. A version that fails a check is left out with a warning in the run, and the next run tries it again, unless a newer one is listed by then.
+
+If a listed version can't be downloaded anymore, no new list comes out until you take that version off. Crewlet keeps the list it has, and sooner or later the website leaves the integration out if that version was its newest.
 
 Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged. The engine's own checks (`make listed-modules` in [crewlet/crewlet](https://github.com/crewlet/crewlet)) run `scripts/store.mjs` from `main` too.
 
@@ -48,6 +52,8 @@ versions:
     digest: sha256:4f1c…
     changes:
       - You can now translate whole documents
+blocked:
+  1.1.0: It sends every text twice
 ```
 
 | Field | What it holds |
@@ -56,9 +62,12 @@ versions:
 | `repository`, `folder` | Where its source is. `folder` only if that isn't the top of the repository |
 | `ids` | GitHub's numbers for the account and the repository. They stay the same after a rename, and they're different if somebody else takes the name |
 | `versions` | Every version offered. `digest` was printed when it was published. It never changes |
-| `changes` | What the version changed, in a few short lines. You can leave it out |
+| `changes` | What the version changed, in a few short lines. You can leave it out. A version that was added automatically has none until you write it |
+| `blocked` | Versions that don't go on the Hub, each with the reason. Leave it out if there are none |
 
 Everything else the Hub shows is read from the package.
+
+**To take a version off,** move it from `versions` to `blocked`. If you only delete the newest one, `new versions` adds it again. The author's next version is still added. If an integration does harm, delete its file instead, which takes off all of it.
 
 Check all listings with `npm ci` and `npm run check`. That needs Node 24 and Docker, and downloads every version. `npm run check -- --since origin/main` checks only what you changed.
 

@@ -16,14 +16,14 @@ By sending the form, you let the Hub show the integration's name, logo, README a
 
 ## What we look at
 
-One of us looks at a new integration before it's listed:
+One of us looks at an integration once, before it's listed:
 
 - Was the form sent by someone who belongs to the account?
 - Do the name and the logo belong to the author, or to the app that the integration works with?
 - Is every host one that it needs?
 - Does what it tells agents fit what the README says?
 
-We look again when a new version has another title, summary, category or logo, or other hosts. We don't review the code.
+We don't review the code, and we don't look at new versions. They're added automatically once they pass the checks.
 
 ## When something is wrong
 

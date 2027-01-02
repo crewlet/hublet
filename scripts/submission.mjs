@@ -50,7 +50,7 @@ const read = async () => {
   const listing = { package: address, repository: repository.full_name, folder: form.folder, ids: { owner: repository.owner.id, repository: repository.id }, versions: { [version]: { published: new Date().toISOString().slice(0, 10), digest } } };
   const at = fileOf(publisher, name), wrong = problemsOf(at, JSON.parse(JSON.stringify(listing)));
   if (wrong.length) throw new Fixable(wrong.join('\n- '));
-  if (fs.existsSync(path.join(ROOT, at))) throw new Fixable(`\`${publisher}/${name}\` is listed already. New versions are found by themselves, so there is nothing to send.`);
+  if (fs.existsSync(path.join(ROOT, at))) throw new Fixable(`\`${publisher}/${name}\` is listed already. New versions are added automatically, so there is nothing to send.`);
   const other = takenBy(at);
   if (other) throw new Fixable(`The name \`${name}\` is taken by \`${partsOf(other).publisher}/${name}\`. Give yours another \`name\` in \`module.yaml\`, publish a new version, then edit this issue to start the check again.`);
   const problem = engineProblem(publisher, [{ name, package: address, versions: listing.versions }]);

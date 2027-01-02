@@ -8,7 +8,7 @@ body:
       value: |
         First [publish your integration](https://hub.crewlet.com/publish#publish) from its repository. Then tell us which one it is.
 
-        A check reads your package and answers here within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it. You send this form only once: new versions are found by themselves.
+        A check reads your package and answers here within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it. You send this form only once: new versions are added automatically.
   - type: input
     id: repository
     attributes:
