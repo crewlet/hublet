@@ -1,6 +1,8 @@
 name: store
 
-# Signs the list of everything that main lists and publishes it at ghcr.io/crewlet/hublet/store, where Crewlet reads it.
+# Makes the list of everything that main lists, signs it, and publishes it at ghcr.io/crewlet/hublet/store, where
+# Crewlet reads it. A package is other people's code, so the job that opens packages has no key and can change nothing,
+# and the job that has the key opens no package.
 on:
   push:
     branches: [main]
@@ -12,65 +14,122 @@ on:
       - package.json
       - package-lock.json
       - .github/workflows/store.yml
-  # By hand, to publish main's list again.
+  # About once a week, and by hand, every version is read again, so that the list says what today's engine reads in it.
+  # On another branch than main nothing is signed.
+  schedule:
+    - cron: '41 9 * * 1'
   workflow_dispatch:
 
 permissions: {}
 
 # One at a time and none ended midway: Crewlet refuses a list older than the one it has.
 concurrency:
-  group: store
+  group: store-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # What main lists, as a folder. Nothing in this job comes from a package.
   write:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      commit: ${{ steps.main.outputs.commit }}
+      attempt: ${{ steps.main.outputs.attempt }}
+      store: ${{ steps.store.outputs.artifact-id }}
     steps:
+      # The branch as it is when the run starts, not when it was made: GitHub may start the run of an older change last.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.ref }}
           persist-credentials: false
+      - id: main
+        run: |
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
       - run: npm ci --ignore-scripts
       - run: node scripts/store.mjs store
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - id: store
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: store
           path: store
           if-no-files-found: error
           retention-days: 7
 
-  # The job that holds the key runs nothing of ours but the engine's own command, which reads every version before it signs.
-  publish:
+  # Reads the packages. What the last signed list already says of a version is taken over, unless this run reads everything.
+  read:
     needs: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      list: ${{ steps.list.outputs.artifact-id }}
+    steps:
+      - if: needs.write.outputs.attempt != github.run_attempt
+        run: |
+          echo "::error::What this would publish is from an earlier try, and a newer list may be out. Start all jobs again, not only the failed ones."
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.write.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.write.outputs.store }}
+          path: store
+      # A version whose package is gone is left out, with a warning. One of Crewlet's own that is gone fails.
+      - run: |
+          mkdir list
+          scripts/crewlet.sh module store store -unsigned -all-of Crewlet $SINCE 2> >(sed -u 's/^left out/::warning::&/' >&2) > list/list.json
+        env:
+          SINCE: ${{ github.event_name == 'push' && '-since ghcr.io/crewlet/hublet/store' || '' }}
+      - id: list
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: list
+          path: list
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job with the key. It takes the folder from write, by its number, so read can't put another in its place, and
+  # the engine's command signs only what that folder lists.
+  sign:
+    needs: [write, read]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     # Only main may use this environment, which holds the key.
     environment: store
     permissions:
       contents: read
       packages: write
     steps:
+      # Runs never overlap, so a list is the newest one if this try of the run took main itself.
+      - if: needs.write.outputs.attempt != github.run_attempt
+        run: |
+          echo "::error::What this would publish is from an earlier try, and a newer list may be out. Start all jobs again, not only the failed ones."
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.write.outputs.commit }}
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: store
+          artifact-ids: ${{ needs.write.outputs.store }}
           path: store
-      # An old run that is started again would publish its old list as the newest.
-      - id: main
-        run: |
-          git fetch -q --depth 1 origin main
-          if git diff --quiet HEAD FETCH_HEAD -- integrations; then echo "same=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::main lists something else by now, so this list isn't published. The run for that change publishes it."; fi
-      - if: steps.main.outputs.same == 'true'
-        run: scripts/crewlet.sh module store store ghcr.io/crewlet/hublet/store
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.read.outputs.list }}
+          path: ${{ runner.temp }}/list
+      # One file is taken from what read wrote, and nothing of it lands among the scripts.
+      - run: cp "$RUNNER_TEMP/list/list.json" list.json
+      - run: scripts/crewlet.sh module store store ghcr.io/crewlet/hublet/store -list list.json -all-of Crewlet 2> >(sed -u 's/^left out/::warning::&/' >&2)
         env:
           CREWLET_STORE_SIGNING_KEY: ${{ secrets.STORE_SIGNING_KEY }}
           CREWLET_REGISTRY_USER: ${{ github.actor }}

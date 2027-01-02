@@ -26,15 +26,19 @@ Crewlet's own integrations are made in [crewlet/integrations](https://github.com
 | An author publishes a version | `new versions` finds it, usually within a few hours, checks it the same way as `ci`, and adds it to `main` | The checks |
 | A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
-| A listing changes on `main` | `store` reads every listed version, then signs the list and publishes it | Nobody |
+| A listing changes on `main` | `store` reads the versions that are new, then signs the list and publishes it | Nobody |
 
 Crewlet reads the signed list from `ghcr.io/crewlet/hublet/store`, about once an hour, and offers what's on it in its dashboard. The key that signs it is in the environment `store`, which only `main` can use.
+
+`store` opens packages in one job and signs in another. The job with the key opens no package, and signs only the packages, versions and digests that `main` lists. What it can't check are the words: the title, the summary, the category, the logo, the README, the license and what an integration asks for. They're as the other job wrote them, and Crewlet reads them from the package itself before a company installs it.
+
+Versions that are on the published list aren't read again, unless the newest one is gone or was taken off, and an older one takes its place. About once a week, and when you start `store` by hand, everything is read again.
 
 `new versions` is due every 15 minutes, but GitHub often skips a scheduled run. To start it at once, choose **Run workflow** on its page under **Actions**.
 
 It writes to `main` as a GitHub App. The app is installed only here, can only write contents, and trusts only that workflow on `main`, so it has no key that could be stolen. It adds at most ten versions of an integration in a day. A version that fails a check is left out with a warning in the run, and the next run tries it again, unless a newer one is listed by then.
 
-If a listed version can't be downloaded anymore, no new list comes out until you take that version off. Crewlet keeps the list it has, and sooner or later the website leaves the integration out if that version was its newest.
+If a listed version can't be downloaded anymore, the next list leaves it out, with a warning in the run. If it was the integration's newest one, the website sooner or later leaves the whole integration out, so take that version off. If one of Crewlet's own can't be downloaded, no new list comes out and the run fails. Crewlet keeps the list it has until a run passes.
 
 Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged. The engine's own checks (`make listed-modules` in [crewlet/crewlet](https://github.com/crewlet/crewlet)) run `scripts/store.mjs` from `main` too.
 
