@@ -1,4 +1,4 @@
-// Writes everything that is listed into a folder, for `crewlet module store` to check, or to sign and publish:
+// Writes everything that is listed into a folder, for `crewlet module store` to check, to read and to sign:
 //   node scripts/store.mjs <folder>
 // The engine's `make listed-modules` runs it from main as well, so keep its argument and what it writes.
 import { files, partsOf, publisherOf, readListing } from './lib/listing.mjs';

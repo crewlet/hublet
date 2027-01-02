@@ -15,7 +15,7 @@ import { byVersion, DIGEST, open, VERSION } from './lib/registry.mjs';
 
 const [, , half, file] = process.argv;
 const AT_ONCE = 8, MINUTE = 60_000;
-/** The most of one integration in a day. Every version that is listed is read again for each new list. */
+/** The most of one integration in a day. Every version that is listed is read again about once a week. */
 const A_DAY = 10;
 const UNTIL = Date.now() + 25 * MINUTE, late = () => Date.now() > UNTIL;
 /** All of them, beginning with another one each time, so that slow packages can't always use up the time. */
