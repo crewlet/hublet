@@ -5,7 +5,7 @@ contact_links:
     about: Never in a public issue. This form is private.
   - name: Something in an integration doesn't work
     url: https://hub.crewlet.com/browse
-    about: Open the integration's page on the Hub and choose "Report a problem". Its author looks after it.
+    about: Open the integration's page on the Hub and choose "Report a problem".
   - name: Something in Crewlet doesn't work
     url: https://github.com/crewlet/crewlet/issues
     about: The engine and its dashboard have their own repository.

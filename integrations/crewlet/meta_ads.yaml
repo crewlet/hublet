@@ -1,7 +1,6 @@
 package: ghcr.io/crewlet/integrations/meta_ads
 repository: crewlet/integrations
 folder: modules/meta_ads
-ids: { owner: 264695580, repository: 1512984380 }
 versions:
   0.1.0:
     published: 2026-12-28

@@ -1,7 +1,6 @@
 package: ghcr.io/crewlet/integrations/google_cloud
 repository: crewlet/integrations
 folder: modules/google_cloud
-ids: { owner: 264695580, repository: 1512984380 }
 versions:
   0.10.0:
     published: 2026-12-28

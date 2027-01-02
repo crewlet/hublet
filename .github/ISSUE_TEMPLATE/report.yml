@@ -1,5 +1,5 @@
 name: Report an integration
-description: It pretends to be somebody else's, does something it doesn't say, or shouldn't be on the Hub.
+description: It does something it doesn't say, or shouldn't be on the Hub.
 title: "Report: "
 labels: [report]
 body:
@@ -12,7 +12,7 @@ body:
     attributes:
       label: Integration
       description: Its address on the Hub.
-      placeholder: https://hub.crewlet.com/acme/translate
+      placeholder: https://hub.crewlet.com/crewlet/slack
     validations:
       required: true
   - type: dropdown
@@ -20,10 +20,8 @@ body:
     attributes:
       label: What's wrong
       options:
-        - It pretends to be somebody else's
         - It does something it doesn't say
         - Its package or its source is gone
-        - It uses a name or a logo without permission
         - Something else
     validations:
       required: true

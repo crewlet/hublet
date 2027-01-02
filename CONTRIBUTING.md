@@ -1,7 +1,5 @@
 # Contributing
 
-**To list your integration, [send the form](https://github.com/crewlet/hublet/issues/new?template=integration.yml).** It opens the pull request for you. This page is for everything else.
-
 The engine's [contributing guide](https://github.com/crewlet/crewlet/blob/main/CONTRIBUTING.md) holds here too: commit subjects and pull request titles are `type(scope): summary`, and every commit is signed off (`git commit -s`), which certifies the [DCO](DCO) over it. The scope is `integrations`, `scripts` or `site`.
 
 One pull request changes one listing, the scripts or the website.
@@ -13,18 +11,16 @@ One pull request changes one listing, the scripts or the website.
 | [`integrations/`](integrations) | The list: one file for each package, in a folder for each GitHub account |
 | [`scripts/`](scripts) | The checks, and what the workflows run |
 | [`site/`](site) | The website |
-| [`.github/`](.github) | The forms and the workflows |
+| [`.github/`](.github) | The workflows, and the action that publishes an integration |
 
-Crewlet's own integrations are made in [crewlet/integrations](https://github.com/crewlet/integrations), and they're listed here like everyone else's.
+The integrations themselves are made in [crewlet/integrations](https://github.com/crewlet/integrations).
 
 ## How a change gets to the Hub
 
 | What happens | What starts | Who decides |
 |---|---|---|
-| An author pushes a version tag | [`publish`](.github/actions/publish), an action in their own workflow, checks the integration and publishes it in their account | The author |
-| Someone sends the form | `submission` reads the package, then opens a pull request | One of us |
-| An author publishes a version | `new versions` finds it, usually within a few hours, checks it the same way as `ci`, and adds it to `main` | The checks |
-| A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website. If a workflow opened it, one of us starts that with **Approve workflows to run** | The checks |
+| An integration has a new version | A pull request adds it to its listing | Whoever wants it on the Hub |
+| A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website | The checks, then one of us |
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
 | A listing changes on `main` | `catalog` reads the versions that are new, then signs the list and publishes it | Nobody |
 
@@ -36,44 +32,35 @@ The list is short: what each integration is called, what it's for, and the versi
 
 Versions that `catalog` has published before aren't read again, unless the newest one is gone or was taken off, and an older one takes its place. About once a week, and when you start `catalog` by hand, everything is read again.
 
-`new versions` is due every 15 minutes, but GitHub often skips a scheduled run. To start it at once, choose **Run workflow** on its page under **Actions**.
-
-It writes to `main` as a GitHub App. The app is installed only here, can only write contents, and trusts only that workflow on `main`, so it has no key that could be stolen. It adds at most ten versions of an integration in a day. A version that fails a check is left out with a warning in the run, and the next run tries it again, unless a newer one is listed by then.
-
-If a listed version can't be downloaded anymore, the next list leaves it out, with a warning in the run. If it was the integration's newest one, the website sooner or later leaves the whole integration out, so take that version off. If one of Crewlet's own can't be downloaded, no new list comes out and the run fails. Crewlet keeps the list it has until a run passes.
+If a listed version can't be downloaded anymore, no new list comes out and the run fails. Crewlet keeps the list it has until a run passes.
 
 Authors run the `publish` action from `main`, so a change to it reaches all of them as soon as it's merged. The engine's own checks (`make listed-modules` in [crewlet/crewlet](https://github.com/crewlet/crewlet)) run `scripts/store.mjs` from `main` too.
 
 ## Listings
 
-One file for each package, `integrations/<GitHub account>/<name>.yaml`. The name is the one in the package's `module.yaml`, and each name can be listed only once.
+One file for each package, `integrations/<GitHub account>/<name>.yaml`. The name is the one in the package's `module.yaml`.
 
 ```yaml
 package: ghcr.io/acme/crewlet-translate
 repository: acme/crewlet-translate
-ids: { owner: 1234567, repository: 7654321 }
 versions:
   1.0.0:
     published: 2027-01-12
     digest: sha256:4f1c…
     changes:
       - You can now translate whole documents
-blocked:
-  1.1.0: It sends every text twice
 ```
 
 | Field | What it holds |
 |---|---|
 | `package` | The package's address on `ghcr.io`, without a version: the repository's name, then the folder's own name if there is one |
 | `repository`, `folder` | Where its source is. `folder` only if that isn't the top of the repository |
-| `ids` | GitHub's numbers for the account and the repository. They stay the same after a rename, and they're different if somebody else takes the name |
 | `versions` | Every version offered. `digest` was printed when it was published. It never changes |
-| `changes` | What the version changed, in a few short lines. You can leave it out. A version that was added automatically has none until you write it |
-| `blocked` | Versions that don't go on the Hub, each with the reason. Leave it out if there are none |
+| `changes` | What the version changed, in a few short lines. You can leave it out. |
 
-Everything else the Hub shows is read from the package.
+Everything else the Hub shows is read from the package. Each name can be listed only once.
 
-**To take a version off,** move it from `versions` to `blocked`. If you only delete the newest one, `new versions` adds it again. The author's next version is still added. If an integration does harm, delete its file instead, which takes off all of it.
+**To take a version off,** delete it from `versions`, and say why in the pull request. To take off a whole integration, delete its file.
 
 Check all listings with `npm ci` and `npm run check`. That needs Node 24 and Docker, and downloads every version. `npm run check -- --since origin/main` checks only what you changed.
 

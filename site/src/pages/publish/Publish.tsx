@@ -34,12 +34,12 @@ const LANGUAGES: DescriptionListEntry[] = [
   ['Python', <><Out to={LINKS.sdkPython}>An example</Out>, built with py2wasm</>],
 ];
 
-/** From an empty folder to a listed package: six steps in the order one takes them, then what a program is for, and all of them listed at the left. */
+/** From an empty folder to a package that others can install: six steps in the order one takes them, then what a program is for, and all of them listed at the left. */
 export function Publish() {
-  useTitle('Publish', 'Build an integration for Crewlet agents in your own repository, and list it on the Hub.');
+  useTitle('Publish', 'Build an integration for Crewlet agents in your own repository, and share it with others.');
   return (
     <div className="col">
-      <PageHead title="Publish an integration" lead="Build it in your own repository, then tell us where it is to list it here." actions={<><Go to={LINKS.guide}>Guide</Go><Go to={LINKS.format}>Module format</Go></>} />
+      <PageHead title="Publish an integration" lead="Build it in your own repository, then share its address so that anyone can install it." actions={<><Go to={LINKS.guide}>Guide</Go><Go to={LINKS.format}>Module format</Go></>} />
       <div className="pb">
         <Steps />
         <div className="pb-main">
@@ -82,12 +82,12 @@ export function Publish() {
             <Code whole code={workflow} language="yaml" filename=".github/workflows/publish.yml" />
             <Command line={COMMANDS.tag} />
           </Step>
-          <Step id="list" say={<>
-            <p>Send the form with the name of your repository. Send it once for each integration, and read <Out to={LINKS.rules}>the rules</Out> first.</p>
-            <p>An automatic check reads the package the way Crewlet does and answers on GitHub within a few minutes. If everything is fine, it opens a pull request, and one of us looks at it.</p>
-            <p>After that, new versions are added automatically, usually within a few hours. It's still yours to maintain.</p>
+          <Step id="share" say={<>
+            <p>Anyone can install your integration with its address: the name of your repository on <InlineCode>ghcr.io</InlineCode>, then the version. If <InlineCode>module.yaml</InlineCode> is in a folder, that folder's name comes after the repository's.</p>
+            <p>In Crewlet, they open <b>Integrations › Add integration › Add one from an address or a file</b>, and paste it. Before they install it, Crewlet shows them what it asks for.</p>
+            <p>It's yours to maintain. Put the address in your README, so people can find it.</p>
           </>}>
-            <div><Go to={LINKS.form}>Open the form</Go></div>
+            <Command line={COMMANDS.address} />
           </Step>
           <Step id="program" say={<>
             <p>You only need a program for things the file can't describe, like a tool that makes several requests. It's a WebAssembly file, so you can use any language that compiles to it. <Out to={LINKS.protocol}>The protocol</Out> explains how Crewlet and your program talk to each other.</p>

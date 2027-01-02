@@ -1,10 +1,12 @@
 // Checks the files under integrations/. With `--since <commit>`, only what changed since then, so one new version costs one download.
 import { spawnSync } from 'node:child_process';
-import { message } from './lib/github.mjs';
 import { files, parseListing, partsOf, problemsOf, readListing, takenBy } from './lib/listing.mjs';
 import { engineProblem } from './lib/engine.mjs';
 import { logoProblem, readPackage } from './lib/package.mjs';
 import { open } from './lib/registry.mjs';
+
+/** Text from outside, as the message of a command to the runner. Each of these three would end it, and start another. */
+const message = (text) => String(text).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
 
 const at = process.argv.indexOf('--since'), since = at > 0 ? process.argv[at + 1] : undefined;
 const wrong = [];

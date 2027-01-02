@@ -1,6 +1,6 @@
 ## What & why
 
-<!-- What does this change, and what problem does it solve? To list an integration, send the form instead: it opens the pull request for you. -->
+<!-- What does this change, and what problem does it solve? -->
 
 ## Checklist
 

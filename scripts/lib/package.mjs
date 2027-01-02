@@ -42,7 +42,3 @@ export const logoProblem = (svg) => {
   if (links.some((to) => !INSIDE.test(to)) || /@import/i.test(svg)) return 'logo.svg may not link to anything outside itself.';
   return undefined;
 };
-
-const list = (value) => (value == null ? [] : Array.isArray(value) ? value : [value]);
-/** Every host a package names, its products' too, as it writes them. */
-export const hostsOf = ({ definition, products }) => [...new Set([definition, ...Object.values(products)].flatMap((part) => list(part.hosts)).map((host) => (typeof host === 'string' ? host : String(host?.host ?? ''))).filter(Boolean))].sort();

@@ -12,8 +12,6 @@ export const DIGEST = /^sha256:[a-f0-9]{64}$/;
 const PACKAGE = /^ghcr\.io(\/[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*){2,}$/;
 
 export const isPackage = (address) => typeof address === 'string' && address.length <= 255 && PACKAGE.test(address);
-/** Where the package of a repository is: under the repository's name, and the folder's if the integration is in one. scripts/publish.sh puts it there. */
-export const packageOf = (repository, folder) => `${HOST}/${[repository, ...(folder ? [folder.split('/').at(-1)] : [])].join('/')}`.toLowerCase();
 /** The account in a package's address. */
 export const ownerOf = (address) => address.split('/')[1];
 
@@ -61,16 +59,6 @@ export const open = async (address) => {
     return response;
   };
   return {
-    /** Every finished version, the oldest first. */
-    async versions() {
-      const found = [];
-      for (let path = 'tags/list?n=1000'; path;) {
-        const response = await get(path), next = /<[^>]*\/(tags\/list\?[^>]+)>;\s*rel="next"/.exec(response.headers.get('link') ?? '');
-        found.push(...(JSON.parse(await read(response, MAX_ANSWER)).tags ?? []));
-        path = next?.[1];
-      }
-      return found.filter((tag) => VERSION.test(tag)).sort(byVersion);
-    },
     /** The digest an engine pins: the one of the package file itself, which is the image's only layer. */
     async digest(version) {
       const { layers } = JSON.parse(await read(await get(`manifests/${version}`, MANIFEST), MAX_ANSWER));
