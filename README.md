@@ -4,6 +4,15 @@ Find integrations for your [Crewlet](https://github.com/crewlet/crewlet) agents 
 
 You can also write your own, publish it from your own repository, and share its address.
 
+## What is here
+
+| Folder | What it is for |
+|---|---|
+| [`modules/`](modules) | The source of Crewlet's own integrations, one folder each |
+| [`sdk/`](sdk) | What an integration's program is built on, by us and by anyone else: the protocol, a Go library and a test kit |
+| [`integrations/`](integrations) | The list of what the Hub offers |
+| [`site/`](site) | The website |
+
 ## Publish your own integration
 
 All you need is a GitHub account. The [publishing guide](https://hub.crewlet.com/publish) explains every step.
@@ -19,7 +28,7 @@ An integration is a folder in a public GitHub repository, with these files:
 | `LICENSE` | Any license you like |
 | `logo.svg` | One logo, up to 256 KiB, that loads nothing from elsewhere |
 
-The [publishing guide](https://hub.crewlet.com/publish#write) has a complete `module.yaml` to start from. You only need to write a program for things that file can't describe.
+The [publishing guide](https://hub.crewlet.com/publish#write) has a complete `module.yaml` to start from. You only need to write a program for things that file can't describe, and the [SDK](sdk) is there for that.
 
 To check it on your own computer before you publish, run this in the folder. It needs [Docker](https://docs.docker.com/get-started/get-docker/).
 
@@ -95,8 +104,8 @@ A published version can't change. To fix something in it, raise `version` in `mo
 | Report an integration on the Hub | [Report form](https://github.com/crewlet/hublet/issues/new?template=report.yml) |
 | Report a vulnerability | [Private form](https://github.com/crewlet/hublet/security/advisories/new) |
 | Get help with a listed integration | Its page on the [Hub](https://hub.crewlet.com/browse), then **Report a problem** |
-| Change the website or the checks | [Contributing](CONTRIBUTING.md) |
+| Change an integration, the SDK or the website | [Contributing](CONTRIBUTING.md) |
 
 ## License
 
-[Elastic License 2.0](LICENSE), like the engine. Each integration has a license of its own.
+[Elastic License 2.0](LICENSE), like the engine. The SDK has the [Apache License 2.0](sdk/LICENSE), so an integration you build on it can have any license you choose.

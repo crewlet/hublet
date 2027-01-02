@@ -27,3 +27,29 @@ updates:
         patterns: ["@crewlethq/*"]
     commit-message:
       prefix: build(deps)
+  # A module is built on a released SDK, which is ours and needs no week of waiting.
+  - package-ecosystem: gomod
+    directories: [/sdk/go, /sdk/go/wasmtest, "/modules/*"]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      exclude: ["github.com/crewlet/*"]
+    commit-message:
+      prefix: build(deps)
+  - package-ecosystem: npm
+    directory: /sdk/examples/typescript
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build(deps)
+  - package-ecosystem: pip
+    directory: /sdk/examples/python
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build(deps)

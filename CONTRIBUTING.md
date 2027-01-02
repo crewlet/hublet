@@ -1,26 +1,47 @@
 # Contributing
 
-The engine's [contributing guide](https://github.com/crewlet/crewlet/blob/main/CONTRIBUTING.md) holds here too: commit subjects and pull request titles are `type(scope): summary`, and every commit is signed off (`git commit -s`), which certifies the [DCO](DCO) over it. The scope is `integrations`, `scripts` or `site`.
+The engine's [contributing guide](https://github.com/crewlet/crewlet/blob/main/CONTRIBUTING.md) holds here too: commit subjects and pull request titles are `type(scope): summary`, and every commit is signed off (`git commit -s`), which certifies the [DCO](DCO) over it. The scope is the module's folder name (`feat(datadog): …`), `sdk`, `integrations`, `scripts` or `site`.
 
-One pull request changes one listing, the scripts or the website.
+One pull request changes one module, the SDK, one listing, the scripts or the website.
 
 ## What is here
 
 | Folder | What it is for |
 |---|---|
+| [`modules/`](modules) | Crewlet's own integrations, one folder each |
+| [`sdk/`](sdk) | The SDK that integrations are built on |
 | [`integrations/`](integrations) | The list: one file for each package, in a folder for each GitHub account |
 | [`scripts/`](scripts) | The checks, and what the workflows run |
 | [`site/`](site) | The website |
 | [`.github/`](.github) | The workflows, and the action that publishes an integration |
 
-The integrations themselves are made in [crewlet/integrations](https://github.com/crewlet/integrations).
+## Integrations
+
+An integration is a module: a folder with a `module.yaml`, and a program where it needs one. [Writing an integration](https://github.com/crewlet/crewlet/blob/main/docs/guides/writing-an-integration.md) explains how to make one, and [the reference](https://github.com/crewlet/crewlet/blob/main/docs/reference/module-format.md) has every key.
+
+- A module stands alone: it has its own folder and version, and no code from another module.
+- It's built on a released version of the SDK, never on the copy in `sdk/`. A change to the SDK reaches our modules the way it reaches everyone's.
+- If a module can't do something with the SDK, fix that in the SDK or the engine, never around them in the module.
+- Tests replay recorded answers. They never call a vendor, and no recording holds a real key, host or name.
+- Raise `version` in `module.yaml` with every change to what the package holds: the definition, the program, the README, the logo or the license.
+
+To build and check one on your computer, with Go and Docker:
+
+```sh
+cd modules/<name>
+go test ./...
+GOOS=wasip1 GOARCH=wasm go build -trimpath -buildvcs=false -ldflags="-s -w" -o module.wasm .
+cd ../..
+mkdir -p packed
+CREWLET_OUT=packed scripts/crewlet.sh module pack "$PWD/modules/<name>"
+```
 
 ## How a change gets to the Hub
 
 | What happens | What starts | Who decides |
 |---|---|---|
 | An integration has a new version | A pull request adds it to its listing | Whoever wants it on the Hub |
-| A pull request opens or changes | `ci` reads each new version the way Crewlet does, and builds the website | The checks, then one of us |
+| A pull request opens or changes | `ci` tests and packs each module it changes, reads each new version the way Crewlet does, and builds the website | The checks, then one of us |
 | A listing or the website changes on `main` | `deploy` builds the website and puts it online | Nobody |
 | A listing changes on `main` | `catalog` reads the versions that are new, then signs the list and publishes it | Nobody |
 

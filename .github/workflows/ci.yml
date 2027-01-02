@@ -1,9 +1,9 @@
 name: ci
 
-# Checks the listings a change touches, the scripts, and that the website still builds.
+# Checks what a change touches of the SDK, the modules and the listings, the scripts, and that the website still builds.
 on:
   pull_request:
-  # By hand on main, to read every listed version again.
+  # By hand on main, to check every module and read every listed version again, with the engine as it is by then.
   workflow_dispatch:
 
 permissions: {}
@@ -38,6 +38,142 @@ jobs:
             fi
           done
           exit $missing
+
+  # Which of the checks below a change needs.
+  changed:
+    name: what changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      sdk: ${{ steps.look.outputs.sdk }}
+      modules: ${{ steps.look.outputs.modules }}
+      touched: ${{ steps.look.outputs.touched }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Since main, also where a pull request stands on another one: this check stays with its commits once they go to
+      # main. By hand, everything is checked.
+      - id: look
+        run: if [ "$GITHUB_EVENT_NAME" = pull_request ]; then scripts/changed.sh "$(git merge-base origin/main HEAD)"; else scripts/changed.sh; fi
+
+  sdk:
+    needs: changed
+    if: needs.changed.outputs.sdk == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      GOWORK: "off"
+    defaults:
+      run:
+        shell: bash
+        working-directory: sdk/go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The oldest Go the library says it works with.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: sdk/go/go.mod
+          cache-dependency-path: sdk/go/**/go.sum
+      - run: go mod tidy -diff
+      - run: go vet ./...
+      - name: vet the library as a program is built
+        run: GOOS=wasip1 GOARCH=wasm go vet ./module
+      - run: go test -race -count=1 ./...
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11" # the only one that py2wasm works with
+      - name: build the examples in other languages
+        working-directory: sdk/examples
+        run: for build in */build.sh; do "$build"; done
+      # A module of its own, so that nobody who builds on the SDK fetches its runtime.
+      - name: run programs under WebAssembly
+        working-directory: sdk/go/wasmtest
+        run: |
+          go mod tidy -diff
+          go vet ./...
+          GOOS=wasip1 GOARCH=wasm go vet ./program
+          go test -count=1 -v ./...
+      - name: lint
+        working-directory: .
+        run: |
+          scripts/lint.sh sdk/go
+          scripts/lint.sh sdk/go/wasmtest
+
+  module:
+    name: ${{ matrix.module }}
+    needs: changed
+    if: needs.changed.outputs.modules != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        module: ${{ fromJSON(needs.changed.outputs.modules) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      GOWORK: "off"
+      MODULE: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: no program without its source
+        run: |
+          if [ -e "modules/$MODULE/module.wasm" ]; then
+            echo "::error::module.wasm is built here from the module's source. Take the file out."
+            exit 1
+          fi
+      # Not every module has a program.
+      - id: program
+        run: if [ -f "modules/$MODULE/go.mod" ]; then echo go=true >> "$GITHUB_OUTPUT"; fi
+      # The Go that go.mod names, to its last number: another one builds other bytes, and a
+      # published version keeps its own.
+      - if: steps.program.outputs.go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: modules/${{ matrix.module }}/go.mod
+          cache-dependency-path: modules/${{ matrix.module }}/go.sum
+      - name: test the program
+        if: steps.program.outputs.go
+        working-directory: modules/${{ matrix.module }}
+        run: |
+          go mod tidy -diff
+          if ! go mod edit -json | jq -e '.Replace == null' > /dev/null; then
+            echo "::error::A module is built on a released SDK. Take the replace out of its go.mod."
+            exit 1
+          fi
+          go vet ./...
+          GOOS=wasip1 GOARCH=wasm go vet ./...
+          go test -race -count=1 ./...
+      - name: lint the program
+        if: steps.program.outputs.go
+        run: scripts/lint.sh "modules/$MODULE"
+      - name: build the program
+        if: steps.program.outputs.go
+        working-directory: modules/${{ matrix.module }}
+        run: GOOS=wasip1 GOARCH=wasm go build -trimpath -buildvcs=false -ldflags="-s -w" -o module.wasm .
+      # The file is named after the module, so a folder with another name than its module's finds none.
+      - name: pack it, which reads it as the engine does
+        run: |
+          mkdir packed
+          CREWLET_OUT=packed scripts/crewlet.sh module pack "$PWD/modules/$MODULE"
+          ls "packed/$MODULE"-*.tar.gz
+      - name: a changed package has a new version
+        if: contains(fromJSON(needs.changed.outputs.touched), matrix.module)
+        # Against the package that is listed. A module that isn't listed yet has none.
+        run: |
+          listing="integrations/crewlet/$MODULE.yaml" address="ghcr.io/crewlet/hublet/$MODULE"
+          if [ -f "$listing" ]; then address=$(sed -n 's/^package: //p' "$listing"); fi
+          scripts/crewlet.sh module push "packed/$MODULE"-*.tar.gz "$address" -check
 
   listings:
     runs-on: ubuntu-24.04
@@ -94,13 +230,13 @@ jobs:
           folder: acme_translate
           check: true
 
-  # The one name the rule on main asks for.
+  # The one name the rule on main asks for. Only the SDK and the modules may be skipped, where a change touches none of them.
   checked:
     if: always()
-    needs: [sign-off, listings, site, publish-action]
+    needs: [sign-off, changed, sdk, module, listings, site, publish-action]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: '! grep -E "failure|cancelled|skipped" <<< "$RESULTS"'
+      - run: jq -e 'to_entries | all(.value.result == "success" or (.value.result == "skipped" and (.key == "sdk" or .key == "module")))' <<< "$NEEDS"
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          NEEDS: ${{ toJSON(needs) }}
