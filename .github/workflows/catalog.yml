@@ -1,6 +1,6 @@
-name: store
+name: catalog
 
-# Makes the list of everything that main lists, signs it, and publishes it at ghcr.io/crewlet/hublet/store, where
+# Makes the list of everything that main lists, signs it, and publishes it at ghcr.io/crewlet/hublet/catalog, where
 # Crewlet reads it. What the list doesn't hold itself, such as an integration's README and logo, goes up beside it, and
 # the list has the digest of each such file. A package is other people's code, so the job that opens packages has no key
 # and can change nothing, and the job that has the key opens no package.
@@ -14,7 +14,7 @@ on:
       - scripts/crewlet.sh
       - package.json
       - package-lock.json
-      - .github/workflows/store.yml
+      - .github/workflows/catalog.yml
   # About once a week, and by hand, every version is read again, so that the list says what today's engine reads in it.
   # On another branch than main nothing is signed.
   schedule:
@@ -25,7 +25,7 @@ permissions: {}
 
 # One at a time and none ended midway: Crewlet refuses a list older than the one it has.
 concurrency:
-  group: store-${{ github.ref }}
+  group: catalog-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
     outputs:
       commit: ${{ steps.main.outputs.commit }}
       attempt: ${{ steps.main.outputs.attempt }}
-      store: ${{ steps.store.outputs.artifact-id }}
+      catalog: ${{ steps.catalog.outputs.artifact-id }}
     steps:
       # The branch as it is when the run starts, not when it was made: GitHub may start the run of an older change last.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,12 +53,12 @@ jobs:
         with:
           node-version-file: package.json
       - run: npm ci --ignore-scripts
-      - run: node scripts/store.mjs store
-      - id: store
+      - run: node scripts/store.mjs catalog
+      - id: catalog
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: store
-          path: store
+          name: catalog
+          path: catalog
           if-no-files-found: error
           retention-days: 7
 
@@ -82,14 +82,14 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          artifact-ids: ${{ needs.write.outputs.store }}
-          path: store
+          artifact-ids: ${{ needs.write.outputs.catalog }}
+          path: catalog
       # A version whose package is gone is left out, with a warning. One of Crewlet's own that is gone fails.
       - run: |
           mkdir list
-          scripts/crewlet.sh module store store -unsigned -all-of Crewlet $SINCE 2> >(sed -u 's/^left out/::warning::&/' >&2) > list/list.json
+          scripts/crewlet.sh module catalog catalog -unsigned -all-of Crewlet $SINCE 2> >(sed -u 's/^left out/::warning::&/' >&2) > list/list.json
         env:
-          SINCE: ${{ github.event_name == 'push' && '-since ghcr.io/crewlet/hublet/store' || '' }}
+          SINCE: ${{ github.event_name == 'push' && '-since ghcr.io/crewlet/hublet/catalog' || '' }}
       - id: list
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -105,7 +105,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # Only main may use this environment, which holds the key.
+    # Only main may use this environment, which holds the key. Both keep the list's earlier name, store, since GitHub
+    # can't rename a secret.
     environment: store
     permissions:
       contents: read
@@ -122,16 +123,16 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          artifact-ids: ${{ needs.write.outputs.store }}
-          path: store
+          artifact-ids: ${{ needs.write.outputs.catalog }}
+          path: catalog
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.read.outputs.list }}
           path: ${{ runner.temp }}/list
       # One file is taken from what read wrote, and nothing of it lands among the scripts.
       - run: cp "$RUNNER_TEMP/list/list.json" list.json
-      - run: scripts/crewlet.sh module store store ghcr.io/crewlet/hublet/store -list list.json -all-of Crewlet 2> >(sed -u 's/^left out/::warning::&/' >&2)
+      - run: scripts/crewlet.sh module catalog catalog ghcr.io/crewlet/hublet/catalog -list list.json -all-of Crewlet 2> >(sed -u 's/^left out/::warning::&/' >&2)
         env:
-          CREWLET_STORE_SIGNING_KEY: ${{ secrets.STORE_SIGNING_KEY }}
+          CREWLET_CATALOG_SIGNING_KEY: ${{ secrets.STORE_SIGNING_KEY }}
           CREWLET_REGISTRY_USER: ${{ github.actor }}
           CREWLET_REGISTRY_TOKEN: ${{ github.token }}
